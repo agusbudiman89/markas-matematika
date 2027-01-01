@@ -301,7 +301,7 @@
   <div id="crtOverlay" class="crt-overlay"></div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[120] hidden max-w-sm pixel-box-green px-4 py-3 text-white">
+  <div id="toast" class="fixed bottom-20 sm:bottom-16 right-4 z-[120] hidden max-w-sm pixel-box-green px-4 py-3 text-white">
     <div class="flex items-center gap-3">
       <span id="toastIcon" class="text-2xl">👾</span>
       <div>
@@ -1439,8 +1439,47 @@ create policy "Allow public write app_state"
       } catch (err) {
         isPullingFromSupabase = false;
         console.warn('Gagal mengambil data dari Supabase:', err);
+        const detail = err?.message || String(err);
+        let hint = detail;
+        if (/app_state|PGRST205|does not exist|schema cache/i.test(detail)) {
+          hint = 'Tabel app_state belum dibuat. Jalankan SQL dari menu Mode Guru → Supabase & GitHub → Copy SQL.';
+        } else if (/permission denied|row-level security|42501/i.test(detail)) {
+          hint = 'Izin RLS ditolak. Pastikan policy read/write app_state sudah dijalankan di SQL Editor.';
+        } else if (/Invalid API key|401|JWT/i.test(detail)) {
+          hint = 'API Key Supabase tidak valid atau ditolak.';
+        }
         updateDbStatusBadge('Offline (Lokal)', 'text-[#ff2e88]');
-        showToast('SYNC GAGAL', 'Tidak dapat mengambil data dari Supabase.', '⚠️');
+        showToast('SYNC GAGAL', hint, '⚠️');
+      }
+    }
+
+    function schedulePushToSupabase() {
+      if (!supabaseClient) return;
+      clearTimeout(syncTimeout);
+      updateDbStatusBadge('Menyimpan...', 'text-[#00d4ff]');
+      syncTimeout = setTimeout(() => {
+        pushToSupabaseNow();
+      }, 450);
+    }
+
+    async function pushToSupabaseNow() {
+      if (!supabaseClient) return;
+      try {
+        const { error } = await supabaseClient
+          .from('app_state')
+          .upsert({
+            id: SUPABASE_ROW_ID,
+            data: appData,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'id' });
+
+        if (error) throw error;
+        updateDbStatusBadge('Supabase Sync ✓', 'text-[#00ff88]');
+      } catch (err) {
+        console.warn('Gagal menyimpan data ke Supabase:', err);
+        const detail = err?.message || String(err);
+        updateDbStatusBadge('Gagal Sync!', 'text-[#ff2e88]');
+        showToast('GAGAL SYNC', detail, '⚠️');
       }
     }
 
