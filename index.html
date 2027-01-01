@@ -334,6 +334,7 @@
         <div class="flex md:hidden items-center gap-2">
           <button onclick="toggleSound()" id="soundBtnMob" class="pixel-btn btn-dark !p-2" title="Suara Retro">🔊</button>
           <button onclick="openDbModal()" class="teacher-only hidden pixel-btn btn-cyan !p-2" title="Setup Supabase & GitHub">⚙️</button>
+          <button onclick="toggleMenuDrawer()" class="pixel-btn btn-primary !p-2" title="Buka Menu" aria-label="Buka Menu">☰</button>
         </div>
       </div>
 
@@ -354,25 +355,36 @@
         <button onclick="toggleSound()" id="soundBtn" class="pixel-btn btn-dark" title="Toggle Efek Suara">
           🔊
         </button>
+        <button onclick="toggleMenuDrawer()" class="pixel-btn btn-primary" title="Buka Menu Navigasi" aria-label="Buka Menu Navigasi">
+          ☰ MENU
+        </button>
       </div>
     </div>
-
-    <!-- Navigation Tabs (Scrollable on Mobile) -->
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-3 overflow-x-auto">
-      <nav class="flex items-center gap-2 min-w-max">
-        <button class="nav-tab active" data-tab="beranda" onclick="switchTab('beranda')">🏠 BERANDA</button>
-        <button class="nav-tab" data-tab="jadwal" onclick="switchTab('jadwal')">📅 JADWAL</button>
-        <button class="nav-tab" data-tab="absensi" onclick="switchTab('absensi')">📋 ABSENSI</button>
-        <button class="nav-tab" data-tab="materi" onclick="switchTab('materi')">📚 MATERI</button>
-        <button class="nav-tab" data-tab="tugas" onclick="switchTab('tugas')">⚔️ TUGAS</button>
-        <button class="nav-tab" data-tab="kuis" onclick="switchTab('kuis')">🎯 KUIS</button>
-        <button class="nav-tab" data-tab="nilai" onclick="switchTab('nilai')">🏆 NILAI</button>
-        <button class="nav-tab" data-tab="dokumentasi" onclick="switchTab('dokumentasi')">📸 DOKUMENTASI</button>
-        <button class="nav-tab" data-tab="lainnya" onclick="switchTab('lainnya')">➕ LAINNYA</button>
-        <button class="nav-tab teacher-only hidden !border-[#ff2e88] !text-[#ff2e88]" data-tab="panelguru" onclick="switchTab('panelguru')">🛠️ KELOLA DATA</button>
-      </nav>
-    </div>
   </header>
+
+  <!-- Hamburger Slide-Over Menu Drawer -->
+  <div id="menuDrawerBackdrop" onclick="closeMenuDrawer()" class="fixed inset-0 z-[80] hidden bg-black/70 backdrop-blur-xs"></div>
+  <aside id="menuDrawer" class="fixed top-0 right-0 z-[85] h-full w-72 max-w-[85vw] bg-[#1a1b2e] border-l-4 border-[#ffd60a] shadow-[-6px_0_0_#000] transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-4 border-b-4 border-[#4e548a] flex items-center justify-between bg-[#0f0e17]">
+      <span class="font-pixel text-xs text-[#ffd60a]">☰ MENU NAVIGASI</span>
+      <button onclick="closeMenuDrawer()" class="pixel-btn btn-pink !py-1 !px-2 !text-[10px]">X</button>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 flex flex-col gap-2">
+      <button class="nav-tab active w-full text-left" data-tab="beranda" onclick="switchTab('beranda')">🏠 BERANDA</button>
+      <button class="nav-tab w-full text-left" data-tab="jadwal" onclick="switchTab('jadwal')">📅 JADWAL</button>
+      <button class="nav-tab w-full text-left" data-tab="absensi" onclick="switchTab('absensi')">📋 ABSENSI</button>
+      <button class="nav-tab w-full text-left" data-tab="materi" onclick="switchTab('materi')">📚 MATERI</button>
+      <button class="nav-tab w-full text-left" data-tab="tugas" onclick="switchTab('tugas')">⚔️ TUGAS</button>
+      <button class="nav-tab w-full text-left" data-tab="kuis" onclick="switchTab('kuis')">🎯 KUIS</button>
+      <button class="nav-tab w-full text-left" data-tab="nilai" onclick="switchTab('nilai')">🏆 NILAI</button>
+      <button class="nav-tab w-full text-left" data-tab="dokumentasi" onclick="switchTab('dokumentasi')">📸 DOKUMENTASI</button>
+      <button class="nav-tab w-full text-left" data-tab="lainnya" onclick="switchTab('lainnya')">➕ LAINNYA</button>
+      <button class="nav-tab teacher-only hidden w-full text-left !border-[#ff2e88] !text-[#ff2e88]" data-tab="panelguru" onclick="switchTab('panelguru')">🛠️ KELOLA DATA</button>
+    </nav>
+    <div class="p-3 border-t-2 border-[#4e548a] bg-[#0f0e17] text-center text-[#b8c1ec] text-base">
+      Markas Matematika • Retro Edition
+    </div>
+  </aside>
 
   <!-- Main Content Area -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-6">
@@ -1536,6 +1548,8 @@ notify pgrst, 'reload schema';</textarea>
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
 
+      closeMenuDrawer();
+
       if (tabId === 'panelguru' && isTeacherMode && typeof renderPanelGuru === 'function') renderPanelGuru();
       else if (tabId === 'lainnya' && typeof renderLainnya === 'function') renderLainnya();
       else if (tabId === 'absensi' && typeof renderAbsensi === 'function') renderAbsensi();
@@ -1544,6 +1558,31 @@ notify pgrst, 'reload schema';</textarea>
 
       if (typeof playBeep === 'function') playBeep(520, 0.04);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMenuDrawer() {
+      const drawer = document.getElementById('menuDrawer');
+      if (!drawer) return;
+      if (drawer.classList.contains('translate-x-full')) {
+        openMenuDrawer();
+      } else {
+        closeMenuDrawer();
+      }
+    }
+
+    function openMenuDrawer() {
+      const drawer = document.getElementById('menuDrawer');
+      const backdrop = document.getElementById('menuDrawerBackdrop');
+      if (drawer) drawer.classList.remove('translate-x-full');
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (typeof playBeep === 'function') playBeep(600, 0.04);
+    }
+
+    function closeMenuDrawer() {
+      const drawer = document.getElementById('menuDrawer');
+      const backdrop = document.getElementById('menuDrawerBackdrop');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
     }
 
     function getTeacherPassword() {
