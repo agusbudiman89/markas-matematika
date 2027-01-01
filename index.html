@@ -396,7 +396,7 @@
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <div class="inline-flex items-center gap-2 pixel-badge bg-[#ff2e88] text-white">
-              <span class="animate-blink">▶</span> PRESS START • SEMESTER GENAP
+              <span class="animate-blink">▶</span> PRESS START • <span id="infoSemester">SEMESTER GENAP</span>
             </div>
             <h2 class="font-pixel text-lg sm:text-2xl text-white leading-relaxed">
               Selamat Datang di <span class="text-[#00ff88]">Markas Matematika!</span>
@@ -415,7 +415,7 @@
           <div class="pixel-box-yellow p-4 w-full lg:w-80 space-y-2">
             <div class="font-pixel text-[10px] text-[#ffd60a] border-b-2 border-[#4e548a] pb-2 flex justify-between">
               <span>PROFIL KELAS</span>
-              <span>LV. 2027</span>
+              <span id="infoTahunAjaran">LV. 2027</span>
             </div>
             <div class="flex justify-between text-xl">
               <span class="text-[#b8c1ec]">Pengampu:</span>
@@ -963,6 +963,14 @@
                 <label class="text-[#b8c1ec] text-lg block">Label Kelas Aktif (tampil di beranda)</label>
                 <input id="gProfilKelasLabel" class="pixel-input" placeholder="VII-A, VIII-A, IX-A" />
               </div>
+              <div>
+                <label class="text-[#b8c1ec] text-lg block">Semester (tampil di beranda)</label>
+                <input id="gProfilSemester" class="pixel-input" placeholder="SEMESTER GENAP" />
+              </div>
+              <div>
+                <label class="text-[#b8c1ec] text-lg block">Tahun Pembelajaran (tampil di beranda)</label>
+                <input id="gProfilTahun" class="pixel-input" placeholder="2026/2027" />
+              </div>
             </div>
             <button onclick="saveProfilKelas()" class="pixel-btn btn-primary">💾 Simpan Profil</button>
           </div>
@@ -1356,7 +1364,9 @@ notify pgrst, 'reload schema';</textarea>
     const DEFAULT_DATA = {
       profil: {
         guru: 'Pak/Bu Guru Matematika',
-        kelasLabel: 'VII-A, VIII-A, IX-A'
+        kelasLabel: 'VII-A, VIII-A, IX-A',
+        semester: 'SEMESTER GENAP',
+        tahunAjaran: '2027'
       },
       footer: {
         runningText: '★ SELAMAT DATANG DI MARKAS MATEMATIKA ★ RAJIN LATIHAN, TUNTASKAN MISI TUGAS & KUIS, RAIH SKOR TERTINGGI! ★ FOLLOW SOSMED GURU UNTUK INFO & TRIK HITUNG CEPAT ★',
@@ -1831,8 +1841,12 @@ notify pgrst, 'reload schema';</textarea>
       }
       const pGuru = document.getElementById('gProfilGuru');
       const pLabel = document.getElementById('gProfilKelasLabel');
+      const pSem = document.getElementById('gProfilSemester');
+      const pTahun = document.getElementById('gProfilTahun');
       if (pGuru) pGuru.value = appData.profil?.guru || '';
       if (pLabel) pLabel.value = appData.profil?.kelasLabel || '';
+      if (pSem) pSem.value = appData.profil?.semester || 'SEMESTER GENAP';
+      if (pTahun) pTahun.value = appData.profil?.tahunAjaran || '2027';
       const fText = document.getElementById('gFooterText');
       const fWA = document.getElementById('gSosmedWA');
       const fFB = document.getElementById('gSosmedFB');
@@ -1947,10 +1961,14 @@ notify pgrst, 'reload schema';</textarea>
       const infoGuru = document.getElementById('infoGuru');
       const headerGuru = document.getElementById('headerGuruName');
       const infoKelas = document.getElementById('infoKelas');
+      const infoSemester = document.getElementById('infoSemester');
+      const infoTahun = document.getElementById('infoTahunAjaran');
       const namaGuru = appData.profil?.guru || 'Pak/Bu Guru Matematika';
       if (infoGuru) infoGuru.textContent = namaGuru;
       if (headerGuru) headerGuru.textContent = namaGuru;
       if (infoKelas) infoKelas.textContent = appData.profil?.kelasLabel || '-';
+      if (infoSemester) infoSemester.textContent = (appData.profil?.semester || 'SEMESTER GENAP').toUpperCase();
+      if (infoTahun) infoTahun.textContent = `LV. ${appData.profil?.tahunAjaran || '2027'}`;
     }
 
     function openPengumumanModal() { openAddModal('pengumuman'); }
@@ -3604,10 +3622,12 @@ notify pgrst, 'reload schema';</textarea>
     function saveProfilKelas() {
       appData.profil.guru = document.getElementById('gProfilGuru').value.trim() || 'Pak/Bu Guru Matematika';
       appData.profil.kelasLabel = document.getElementById('gProfilKelasLabel').value.trim() || '-';
+      appData.profil.semester = document.getElementById('gProfilSemester').value.trim() || 'SEMESTER GENAP';
+      appData.profil.tahunAjaran = document.getElementById('gProfilTahun').value.trim() || '2027';
       saveLocalData();
       renderStats();
       renderPesanSingkat();
-      showToast('BERHASIL', 'Profil pengampu berhasil disimpan!', '✅');
+      showToast('BERHASIL', 'Profil pengampu, semester & tahun pembelajaran disimpan!', '✅');
     }
 
     function addKelasGuru() {
