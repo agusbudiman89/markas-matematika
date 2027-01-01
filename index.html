@@ -1020,9 +1020,12 @@
           </div>
 
           <div class="pixel-box-pink p-4 space-y-3">
-            <h3 class="font-pixel text-[10px] text-[#ff2e88]">⚠️ RESET DATA DEMO</h3>
-            <p class="text-[#b8c1ec] text-lg">Kembalikan seluruh data lokal ke setelan awal contoh demo.</p>
-            <button onclick="resetAllDemoData()" class="pixel-btn btn-pink w-full">↺ Reset ke Default</button>
+            <h3 class="font-pixel text-[10px] text-[#ff2e88]">⚠️ RESET / HAPUS DATA DEMO</h3>
+            <p class="text-[#b8c1ec] text-lg">Kembalikan data ke contoh demo awal, atau kosongkan seluruh data demo agar Anda bisa mengisi data kelas Anda sendiri.</p>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <button onclick="resetAllDemoData()" class="pixel-btn btn-dark w-full">↺ Reset ke Default</button>
+              <button onclick="clearAllDemoData()" class="pixel-btn btn-pink w-full">🗑️ Hapus Mode Demo</button>
+            </div>
           </div>
 
           <div class="pixel-box-yellow p-4 space-y-3">
@@ -2771,6 +2774,24 @@ create table if not exists dokumentasi (
         saveLocalData();
         initApp();
         showToast('RESET', 'Data demo berhasil dikembalikan!', '↺');
+      });
+    }
+
+    function clearAllDemoData() {
+      confirmDelete('Yakin ingin menghapus seluruh data demo? Semua data siswa, jadwal, absensi, materi, tugas, kuis, dan dokumentasi akan dikosongkan.', () => {
+        appData.pengumuman = [];
+        appData.jadwal = [];
+        appData.siswa = [];
+        appData.absensi = {};
+        appData.materi = [];
+        appData.tugas = [];
+        appData.kuis = [];
+        appData.kuisStatus = {};
+        appData.dokumentasi = [];
+        appData.lainnya = [];
+        saveLocalData();
+        initApp();
+        showToast('DIKOSONGKAN', 'Semua data demo berhasil dihapus. Silakan isi data Anda!', '🗑️');
       });
     }
 
