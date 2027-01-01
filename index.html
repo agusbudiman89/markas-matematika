@@ -1220,6 +1220,62 @@ create table if not exists dokumentasi (
     </div>
   </div>
 
+  <!-- ==================== MODAL: REKAP CHECKLIST MASSAL KUIS (GURU) ==================== -->
+  <div id="kuisChecklistModal" class="fixed inset-0 z-[105] hidden bg-black/85 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start sm:items-center justify-center">
+    <div class="pixel-box w-full max-w-3xl p-5 my-4 space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-[#4e548a] pb-3">
+        <div>
+          <h3 id="kcTitle" class="font-pixel text-xs sm:text-sm text-[#00ff88]">✅ REKAP CHECKLIST KUIS</h3>
+          <p id="kcSubtitle" class="text-[#b8c1ec] text-lg mt-1">Pilih kelas untuk menandai status Sudah / Belum secara massal.</p>
+        </div>
+        <button onclick="closeModal('kuisChecklistModal')" class="pixel-btn btn-pink !py-2 !px-3">X</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="kcKelasFilter" onchange="renderKuisChecklistRows()" class="pixel-input !w-auto">
+          <option value="ALL">Semua Kelas</option>
+        </select>
+        <input type="text" id="kcSearch" oninput="renderKuisChecklistRows()" placeholder="🔍 Cari nama/NIS..." class="pixel-input !w-full sm:!w-48" />
+        <select id="kcStatusFilter" onchange="renderKuisChecklistRows()" class="pixel-input !w-auto">
+          <option value="ALL">Semua Status</option>
+          <option value="SUDAH">Sudah</option>
+          <option value="BELUM">Belum</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0f0e17] border-2 border-[#4e548a] p-3">
+        <div class="flex flex-wrap gap-3 font-pixel text-[9px]">
+          <span class="text-[#00ff88]">SUDAH: <span id="kcCountSudah">0</span></span>
+          <span class="text-[#ff2e88]">BELUM: <span id="kcCountBelum">0</span></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setAllKuisChecklist(true)" class="pixel-btn btn-green !py-1 !px-2 !text-[8px]">✓ Centang Semua (Sudah)</button>
+          <button type="button" onclick="setAllKuisChecklist(false)" class="pixel-btn btn-pink !py-1 !px-2 !text-[8px]">✗ Kosongkan Semua (Belum)</button>
+        </div>
+      </div>
+
+      <div class="max-h-72 overflow-y-auto overflow-x-auto border-2 border-[#4e548a]">
+        <table class="w-full pixel-table min-w-[520px]">
+          <thead class="sticky top-0 z-10">
+            <tr>
+              <th class="w-14 text-center">SUDAH</th>
+              <th>NIS</th>
+              <th>NAMA SISWA</th>
+              <th>KELAS</th>
+              <th class="w-24">SKOR</th>
+            </tr>
+          </thead>
+          <tbody id="kcTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeModal('kuisChecklistModal')" class="pixel-btn btn-dark flex-1">Batal</button>
+        <button onclick="saveKuisChecklist()" class="pixel-btn btn-green flex-1">💾 Simpan Checklist Massal</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: MINI GAME HITUNG CEPAT ==================== -->
   <div id="gameModal" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-sm p-3 flex items-center justify-center">
     <div class="pixel-box-cyan w-full max-w-md p-6 text-center space-y-4">
@@ -2242,6 +2298,9 @@ create table if not exists dokumentasi (
               <button onclick="toggleKuisStatus(${k.id}, '${nis}')" class="pixel-btn btn-dark w-full !py-1 !text-[8px]">
                 ${k.sudah ? 'Tandai Belum' : 'Tandai Sudah'}
               </button>
+              <button onclick="openKuisChecklistModal(${k.id})" class="pixel-btn btn-green w-full !py-1 !text-[8px]">
+                ✅ Rekap Checklist Massal
+              </button>
               <div class="flex gap-1 pt-2 border-t border-[#353963]">
                 <button onclick="openEditModal('kuis', ${k.id})" class="pixel-btn btn-cyan flex-1 !py-1 !text-[8px]">✏️ Edit</button>
                 <button onclick="copyItemText('kuis', ${k.id})" class="pixel-btn btn-primary flex-1 !py-1 !text-[8px]">📋 Copy</button>
@@ -2260,6 +2319,133 @@ create table if not exists dokumentasi (
       saveLocalData();
       renderKuis();
       playBeep(660, 0.05);
+    }
+
+    let currentChecklistKuisId = null;
+
+    function openKuisChecklistModal(kuisId) {
+      const kuis = (appData.kuis || []).find(k => k.id === kuisId);
+      if (!kuis) return;
+      currentChecklistKuisId = kuisId;
+
+      const titleEl = document.getElementById('kcTitle');
+      const subEl = document.getElementById('kcSubtitle');
+      if (titleEl) titleEl.textContent = `✅ REKAP CHECKLIST: ${kuis.judul.toUpperCase()}`;
+      if (subEl) subEl.textContent = `Jenjang: ${kuis.jenjang} • ${kuis.jumlahSoal || 10} soal`;
+
+      const kelasSel = document.getElementById('kcKelasFilter');
+      if (kelasSel) {
+        kelasSel.innerHTML = `<option value="ALL">Semua Kelas</option>` +
+          (appData.kelasList || []).map(k => `<option value="${k}">${k}</option>`).join('');
+        kelasSel.value = (appData.kelasList || []).includes(kuis.jenjang) ? kuis.jenjang : 'ALL';
+      }
+
+      const searchEl = document.getElementById('kcSearch');
+      const stEl = document.getElementById('kcStatusFilter');
+      if (searchEl) searchEl.value = '';
+      if (stEl) stEl.value = 'ALL';
+
+      renderKuisChecklistRows();
+      document.getElementById('kuisChecklistModal').classList.remove('hidden');
+      playBeep(560, 0.05);
+    }
+
+    function renderKuisChecklistRows() {
+      const body = document.getElementById('kcTableBody');
+      if (!body || currentChecklistKuisId === null) return;
+      if (!appData.kuisStatus) appData.kuisStatus = {};
+
+      const kFilter = document.getElementById('kcKelasFilter')?.value || 'ALL';
+      const q = (document.getElementById('kcSearch')?.value || '').toLowerCase();
+      const stFilter = document.getElementById('kcStatusFilter')?.value || 'ALL';
+
+      let list = [...(appData.siswa || [])];
+      if (kFilter !== 'ALL') list = list.filter(s => s.kelas === kFilter);
+      if (q) list = list.filter(s => (s.nama + ' ' + s.nis).toLowerCase().includes(q));
+      list.sort((a, b) => a.nama.localeCompare(b.nama));
+
+      let countSudah = 0;
+      let countBelum = 0;
+      list.forEach(s => {
+        const key = `${currentChecklistKuisId}_${s.nis}`;
+        const st = appData.kuisStatus[key] || { sudah: false, skor: 0 };
+        if (st.sudah) countSudah++;
+        else countBelum++;
+      });
+
+      const elSudah = document.getElementById('kcCountSudah');
+      const elBelum = document.getElementById('kcCountBelum');
+      if (elSudah) elSudah.textContent = countSudah;
+      if (elBelum) elBelum.textContent = countBelum;
+
+      let filtered = list.filter(s => {
+        const key = `${currentChecklistKuisId}_${s.nis}`;
+        const sudah = !!(appData.kuisStatus[key]?.sudah);
+        if (stFilter === 'SUDAH') return sudah;
+        if (stFilter === 'BELUM') return !sudah;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        body.innerHTML = `<tr><td colspan="5" class="text-center text-[#b8c1ec] py-6">Tidak ada siswa yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filtered.map(s => {
+        const key = `${currentChecklistKuisId}_${s.nis}`;
+        const st = appData.kuisStatus[key] || { sudah: false, skor: 0 };
+        return `
+          <tr>
+            <td class="text-center">
+              <input type="checkbox" class="kc-check w-5 h-5 accent-[#00ff88] cursor-pointer" data-nis="${s.nis}" ${st.sudah ? 'checked' : ''} onchange="updateKuisChecklistLiveCount()" />
+            </td>
+            <td class="text-[#00d4ff]">${s.nis}</td>
+            <td class="font-bold">${s.nama}</td>
+            <td>${s.kelas}</td>
+            <td>
+              <input type="number" class="pixel-input !w-20 !py-1 kc-skor" data-nis="${s.nis}" value="${Number(st.skor) || 0}" min="0" max="100" />
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateKuisChecklistLiveCount() {
+      const checks = document.querySelectorAll('.kc-check');
+      let sudah = 0;
+      let belum = 0;
+      checks.forEach(ch => { if (ch.checked) sudah++; else belum++; });
+      const elSudah = document.getElementById('kcCountSudah');
+      const elBelum = document.getElementById('kcCountBelum');
+      if (elSudah) elSudah.textContent = sudah;
+      if (elBelum) elBelum.textContent = belum;
+    }
+
+    function setAllKuisChecklist(status) {
+      document.querySelectorAll('.kc-check').forEach(ch => { ch.checked = !!status; });
+      updateKuisChecklistLiveCount();
+      playBeep(status ? 720 : 320, 0.05);
+    }
+
+    function saveKuisChecklist() {
+      if (currentChecklistKuisId === null) return;
+      if (!appData.kuisStatus) appData.kuisStatus = {};
+
+      document.querySelectorAll('.kc-check').forEach(ch => {
+        const nis = ch.dataset.nis;
+        const skorInput = document.querySelector(`.kc-skor[data-nis="${nis}"]`);
+        const key = `${currentChecklistKuisId}_${nis}`;
+        appData.kuisStatus[key] = {
+          sudah: ch.checked,
+          skor: skorInput ? (Number(skorInput.value) || 0) : (appData.kuisStatus[key]?.skor || 0)
+        };
+      });
+
+      saveLocalData();
+      closeModal('kuisChecklistModal');
+      renderKuis();
+      playBeep(880, 0.08);
+      showToast('TERSIMPAN', 'Rekap checklist kuis berhasil disimpan!', '✅');
     }
 
     // =========================================================================
