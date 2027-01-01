@@ -1126,6 +1126,10 @@ create table if not exists public.app_state (
   updated_at timestamptz not null default now()
 );
 
+-- Pastikan role anon & authenticated punya izin akses tabel
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.app_state to anon, authenticated;
+
 -- Aktifkan RLS & izinkan baca/tulis dari web app
 alter table public.app_state enable row level security;
 
@@ -1138,7 +1142,10 @@ drop policy if exists "Allow public write app_state" on public.app_state;
 create policy "Allow public write app_state"
   on public.app_state for all
   using (true)
-  with check (true);</textarea>
+  with check (true);
+
+-- Refresh cache API Supabase
+notify pgrst, 'reload schema';</textarea>
         </div>
 
         <div class="bg-[#0f0e17] border-2 border-[#4e548a] p-4 space-y-1 text-lg text-[#b8c1ec]">
@@ -1440,16 +1447,9 @@ create policy "Allow public write app_state"
         isPullingFromSupabase = false;
         console.warn('Gagal mengambil data dari Supabase:', err);
         const detail = err?.message || String(err);
-        let hint = detail;
-        if (/app_state|PGRST205|does not exist|schema cache/i.test(detail)) {
-          hint = 'Tabel app_state belum dibuat. Jalankan SQL dari menu Mode Guru → Supabase & GitHub → Copy SQL.';
-        } else if (/permission denied|row-level security|42501/i.test(detail)) {
-          hint = 'Izin RLS ditolak. Pastikan policy read/write app_state sudah dijalankan di SQL Editor.';
-        } else if (/Invalid API key|401|JWT/i.test(detail)) {
-          hint = 'API Key Supabase tidak valid atau ditolak.';
-        }
+        const code = err?.code ? `[${err.code}] ` : '';
         updateDbStatusBadge('Offline (Lokal)', 'text-[#ff2e88]');
-        showToast('SYNC GAGAL', hint, '⚠️');
+        showToast('SYNC GAGAL', `${code}${detail}`, '⚠️');
       }
     }
 
