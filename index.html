@@ -845,6 +845,7 @@
                   <input type="file" id="importExcelInput" accept=".xlsx,.xls" class="hidden" onchange="importSiswaExcel(event)" />
                 </label>
                 <button onclick="generateAllPins()" class="pixel-btn btn-pink !text-[8px]">⚡ Gen Semua PIN</button>
+                <button onclick="printKartuSiswaF4()" class="pixel-btn btn-green !text-[8px]">🖨️ Cetak Kartu (F4)</button>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2">
@@ -1364,6 +1365,7 @@ create table if not exists dokumentasi (
       else if (tabId === 'lainnya' && typeof renderLainnya === 'function') renderLainnya();
       else if (tabId === 'absensi' && typeof renderAbsensi === 'function') renderAbsensi();
       else if (tabId === 'kuis' && typeof renderKuis === 'function') renderKuis();
+      else if (tabId === 'nilai' && typeof applyNilaiModeUI === 'function') applyNilaiModeUI();
 
       if (typeof playBeep === 'function') playBeep(520, 0.04);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2546,6 +2548,192 @@ create table if not exists dokumentasi (
       XLSX.writeFile(wb, 'template-siswa-markasmatematika.xlsx');
     }
 
+    function printKartuSiswaF4() {
+      const q = (document.getElementById('searchGuruSiswa')?.value || '').toLowerCase();
+      const kFilter = document.getElementById('filterGuruSiswaKelas')?.value || 'ALL';
+      const sort = document.getElementById('sortGuruSiswa')?.value || 'nama';
+
+      let list = [...(appData.siswa || [])];
+      if (kFilter !== 'ALL') list = list.filter(s => s.kelas === kFilter);
+      if (q) list = list.filter(s => (s.nama + ' ' + s.nis).toLowerCase().includes(q));
+      if (sort === 'nama') list.sort((a, b) => a.nama.localeCompare(b.nama));
+      else if (sort === 'nis') list.sort((a, b) => a.nis.localeCompare(b.nis));
+      else if (sort === 'kelas') list.sort((a, b) => a.kelas.localeCompare(b.kelas));
+
+      if (list.length === 0) {
+        return showToast('KOSONG', 'Tidak ada data siswa yang cocok dengan filter untuk dicetak.', '⚠️');
+      }
+
+      const guruName = appData.profil?.guru || 'Guru Matematika';
+      const cardsHtml = list.map(s => `
+        <div class="card">
+          <div class="card-header">
+            <span class="brand">MARKAS MATEMATIKA</span>
+            <span class="kelas">${s.kelas}</span>
+          </div>
+          <div class="card-body">
+            <div class="nama">${s.nama}</div>
+            <div class="row"><span>NIS</span><b>${s.nis}</b></div>
+            <div class="pin-box">
+              <div class="pin-label">PIN / TOKEN PRIBADI</div>
+              <div class="pin-val">${s.pin}</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            Simpan kartu ini untuk cek nilai &amp; kuis privat.
+          </div>
+        </div>
+      `).join('');
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        return showToast('POPUP DIBLOKIR', 'Izinkan popup di browser Anda untuk mencetak PDF.', '⚠️');
+      }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Kartu Token Siswa - Markas Matematika (F4)</title>
+          <style>
+            @page {
+              size: 215mm 330mm;
+              margin: 10mm;
+            }
+            * { box-sizing: border-box; }
+            body {
+              font-family: Arial, Helvetica, sans-serif;
+              margin: 0;
+              padding: 0;
+              color: #111;
+              background: #fff;
+            }
+            .toolbar {
+              padding: 10px 14px;
+              background: #f1f5f9;
+              border-bottom: 1px solid #cbd5e1;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              font-size: 13px;
+            }
+            .toolbar button {
+              padding: 8px 16px;
+              background: #0f172a;
+              color: #fff;
+              border: none;
+              border-radius: 6px;
+              cursor: pointer;
+              font-weight: bold;
+            }
+            .sheet-header {
+              text-align: center;
+              margin-bottom: 8mm;
+              font-size: 12px;
+              color: #475569;
+            }
+            .grid {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 5mm;
+            }
+            .card {
+              border: 1.5px dashed #334155;
+              border-radius: 6px;
+              padding: 8px 10px;
+              break-inside: avoid;
+              page-break-inside: avoid;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              background: #ffffff;
+            }
+            .card-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 1px solid #cbd5e1;
+              padding-bottom: 4px;
+              margin-bottom: 6px;
+            }
+            .brand {
+              font-size: 9px;
+              font-weight: bold;
+              letter-spacing: 0.4px;
+              color: #0f172a;
+            }
+            .kelas {
+              font-size: 9px;
+              font-weight: bold;
+              background: #e2e8f0;
+              padding: 1px 6px;
+              border-radius: 4px;
+            }
+            .nama {
+              font-size: 12px;
+              font-weight: bold;
+              margin-bottom: 4px;
+              color: #0f172a;
+            }
+            .row {
+              display: flex;
+              justify-content: space-between;
+              font-size: 11px;
+              margin-bottom: 6px;
+              color: #334155;
+            }
+            .pin-box {
+              background: #f8fafc;
+              border: 1px solid #94a3b8;
+              border-radius: 4px;
+              padding: 5px;
+              text-align: center;
+            }
+            .pin-label {
+              font-size: 8px;
+              color: #475569;
+              letter-spacing: 0.5px;
+            }
+            .pin-val {
+              font-size: 15px;
+              font-weight: bold;
+              letter-spacing: 2px;
+              font-family: 'Courier New', monospace;
+              color: #000;
+              margin-top: 2px;
+            }
+            .card-footer {
+              margin-top: 6px;
+              font-size: 8px;
+              text-align: center;
+              color: #64748b;
+            }
+            @media print {
+              .toolbar { display: none; }
+              .sheet-header { margin-bottom: 5mm; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="toolbar">
+            <span>📄 Pratinjau Cetak Kertas <b>F4 (215 × 330 mm)</b> • ${list.length} siswa (Filter: ${kFilter === 'ALL' ? 'Semua Kelas' : kFilter})</span>
+            <button onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+          </div>
+          <div class="sheet-header">
+            <b>KARTU AKSES PERSONAL — MARKAS MATEMATIKA</b> | Pengampu: ${guruName} | Filter: ${kFilter === 'ALL' ? 'Semua Kelas' : kFilter}
+          </div>
+          <div class="grid">
+            ${cardsHtml}
+          </div>
+        </body>
+        </html>
+      `);
+      win.document.close();
+      playBeep(700, 0.06);
+      showToast('SIAP CETAK', `${list.length} kartu siswa siap dicetak pada kertas F4.`, '🖨️');
+    }
+
     function importSiswaExcel(event) {
       const file = event.target.files[0];
       if (!file || typeof XLSX === 'undefined') return;
@@ -2864,10 +3052,8 @@ create table if not exists dokumentasi (
       renderTugas();
       renderKuis();
       applyNilaiModeUI();
-      renderNilaiPublic();
       renderDokumentasi();
       renderLainnya();
-      applyTeacherModeUI();
     }
 
     initApp();
