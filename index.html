@@ -1118,84 +1118,27 @@
             <span class="font-pixel text-[10px] text-[#ffd60a]">2. SQL SCHEMA UNTUK SUPABASE</span>
             <button onclick="copyText('sqlSchemaBox')" class="pixel-btn btn-primary !text-[8px]">📋 Copy SQL</button>
           </div>
-          <p class="text-[#b8c1ec] text-lg">Salin dan jalankan di menu <b>SQL Editor</b> pada dashboard Supabase Anda:</p>
-          <textarea id="sqlSchemaBox" readonly rows="8" class="pixel-input text-sm font-mono">-- Tabel Siswa
-create table if not exists siswa (
-  id uuid default gen_random_uuid() primary key,
-  nis text unique not null,
-  nama text not null,
-  kelas text not null,
-  pin text not null default '1234',
-  rata_tugas numeric default 0,
-  rata_kuis numeric default 0,
-  nilai_ujian numeric default 0
+          <p class="text-[#b8c1ec] text-lg">Salin dan jalankan di menu <b>SQL Editor</b> pada dashboard Supabase Anda (cukup 1 tabel untuk sinkronisasi penuh Laptop &amp; HP):</p>
+          <textarea id="sqlSchemaBox" readonly rows="12" class="pixel-input text-sm font-mono">-- Tabel tunggal sinkronisasi penuh Markas Matematika (Opsi A)
+create table if not exists public.app_state (
+  id text primary key,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
 );
 
--- Tabel Jadwal
-create table if not exists jadwal (
-  id uuid default gen_random_uuid() primary key,
-  hari text not null,
-  jam text not null,
-  kelas text not null,
-  ruang text not null,
-  topik text not null
-);
+-- Aktifkan RLS & izinkan baca/tulis dari web app
+alter table public.app_state enable row level security;
 
--- Tabel Materi
-create table if not exists materi (
-  id uuid default gen_random_uuid() primary key,
-  judul text not null,
-  jenjang text not null,
-  tipe text not null, -- 'dokumen' atau 'video'
-  deskripsi text,
-  link text not null
-);
+drop policy if exists "Allow public read app_state" on public.app_state;
+create policy "Allow public read app_state"
+  on public.app_state for select
+  using (true);
 
--- Tabel Tugas
-create table if not exists tugas (
-  id uuid default gen_random_uuid() primary key,
-  judul text not null,
-  jenjang text not null,
-  deadline date,
-  xp int default 100,
-  deskripsi text,
-  link text
-);
-
--- Tabel Kuis
-create table if not exists kuis (
-  id uuid default gen_random_uuid() primary key,
-  judul text not null,
-  jenjang text not null,
-  jumlah_soal int default 10,
-  link text
-);
-
--- Tabel Status Kuis Siswa
-create table if not exists kuis_status (
-  id uuid default gen_random_uuid() primary key,
-  kuis_id uuid references kuis(id) on delete cascade,
-  nis text not null,
-  sudah boolean default false,
-  skor numeric default 0
-);
-
--- Tabel Absensi
-create table if not exists absensi (
-  id uuid default gen_random_uuid() primary key,
-  tanggal date not null,
-  nis text not null,
-  status text not null -- 'H', 'I', 'S', 'A'
-);
-
--- Tabel Dokumentasi
-create table if not exists dokumentasi (
-  id uuid default gen_random_uuid() primary key,
-  judul text not null,
-  tanggal date,
-  keterangan text,
-  emoji text default '📸'
-);</textarea>
+drop policy if exists "Allow public write app_state" on public.app_state;
+create policy "Allow public write app_state"
+  on public.app_state for all
+  using (true)
+  with check (true);</textarea>
         </div>
 
         <div class="bg-[#0f0e17] border-2 border-[#4e548a] p-4 space-y-1 text-lg text-[#b8c1ec]">
@@ -1299,10 +1242,18 @@ create table if not exists dokumentasi (
     // =========================================================================
     // STATE & DATA DEFAULT (DEMO MODE)
     // =========================================================================
+    // ISI KREDENSIAL SUPABASE ANDA DI SINI SEBELUM PUSH KE GITHUB
+    // Agar Laptop, HP Guru, dan semua HP Siswa otomatis terhubung ke database yang sama
+    const SUPABASE_URL = 'https://lkzkbmhwjkastfrcnpkk.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_uL9vD_eYmWHv7aIzHQRjmQ_eU8HcuPI';
+    const SUPABASE_ROW_ID = 'main';
+
     let isTeacherMode = false;
     let soundEnabled = true;
     let crtEnabled = true;
     let supabaseClient = null;
+    let isPullingFromSupabase = false;
+    let syncTimeout = null;
     let currentMateriJenjang = 'ALL';
     let editingContext = null;
     const DEFAULT_DATA = {
@@ -1406,6 +1357,135 @@ create table if not exists dokumentasi (
       } catch (e) {
         console.warn('Gagal menyimpan data lokal:', e);
       }
+      if (!isPullingFromSupabase && supabaseClient) {
+        schedulePushToSupabase();
+      }
+    }
+
+    // =========================================================================
+    // SINKRONISASI PENUH SUPABASE (OPSI A - TABEL app_state)
+    // =========================================================================
+    function getSupabaseCredentials() {
+      const url = (SUPABASE_URL || localStorage.getItem('supa_url') || '').trim();
+      const key = (SUPABASE_ANON_KEY || localStorage.getItem('supa_key') || '').trim();
+      return { url, key };
+    }
+
+    function updateDbStatusBadge(text, colorClass = 'text-[#ffd60a]') {
+      const statDb = document.getElementById('statDbMode');
+      if (statDb) {
+        statDb.textContent = text;
+        statDb.className = colorClass;
+      }
+    }
+
+    function initSupabaseClient() {
+      const { url, key } = getSupabaseCredentials();
+      const urlInput = document.getElementById('supaUrlInput');
+      const keyInput = document.getElementById('supaKeyInput');
+      if (urlInput && url) urlInput.value = url;
+      if (keyInput && key) keyInput.value = key;
+
+      if (!url || !key || !window.supabase) {
+        supabaseClient = null;
+        updateDbStatusBadge('Local / Demo', 'text-[#ffd60a]');
+        return false;
+      }
+
+      try {
+        supabaseClient = window.supabase.createClient(url, key);
+        updateDbStatusBadge('Supabase Aktif', 'text-[#00ff88]');
+        return true;
+      } catch (err) {
+        console.warn('Gagal inisialisasi Supabase:', err);
+        supabaseClient = null;
+        updateDbStatusBadge('Error Koneksi', 'text-[#ff2e88]');
+        return false;
+      }
+    }
+
+    async function pullFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        updateDbStatusBadge('Sinkronisasi...', 'text-[#00d4ff]');
+        const { data, error } = await supabaseClient
+          .from('app_state')
+          .select('data')
+          .eq('id', SUPABASE_ROW_ID)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (data && data.data && typeof data.data === 'object' && Object.keys(data.data).length > 0) {
+          isPullingFromSupabase = true;
+          appData = {
+            ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+            ...data.data
+          };
+          if (!Array.isArray(appData.kelasList) || appData.kelasList.length === 0) {
+            appData.kelasList = [...DEFAULT_DATA.kelasList];
+          }
+          if (!Array.isArray(appData.lainnya)) {
+            appData.lainnya = [];
+          }
+          localStorage.setItem('markas_matematika_data', JSON.stringify(appData));
+          isPullingFromSupabase = false;
+          renderAllViews();
+          updateDbStatusBadge('Supabase Sync ✓', 'text-[#00ff88]');
+        } else {
+          // Database masih kosong -> unggah data saat ini sebagai data awal
+          await pushToSupabaseNow();
+        }
+      } catch (err) {
+        isPullingFromSupabase = false;
+        console.warn('Gagal mengambil data dari Supabase:', err);
+        updateDbStatusBadge('Offline (Lokal)', 'text-[#ff2e88]');
+        showToast('SYNC GAGAL', 'Tidak dapat mengambil data dari Supabase.', '⚠️');
+      }
+    }
+
+    function schedulePushToSupabase() {
+      if (!supabaseClient) return;
+      clearTimeout(syncTimeout);
+      updateDbStatusBadge('Menyimpan...', 'text-[#00d4ff]');
+      syncTimeout = setTimeout(() => {
+        pushToSupabaseNow();
+      }, 450);
+    }
+
+    async function pushToSupabaseNow() {
+      if (!supabaseClient) return;
+      try {
+        const { error } = await supabaseClient
+          .from('app_state')
+          .upsert({
+            id: SUPABASE_ROW_ID,
+            data: appData,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'id' });
+
+        if (error) throw error;
+        updateDbStatusBadge('Supabase Sync ✓', 'text-[#00ff88]');
+      } catch (err) {
+        console.warn('Gagal menyimpan data ke Supabase:', err);
+        updateDbStatusBadge('Gagal Sync!', 'text-[#ff2e88]');
+        showToast('GAGAL SYNC', 'Perubahan hanya tersimpan lokal di perangkat ini.', '⚠️');
+      }
+    }
+
+    function renderAllViews() {
+      applyFooterUI();
+      renderStats();
+      renderPengumuman();
+      renderJadwal();
+      renderAbsensi();
+      renderMateri();
+      renderTugas();
+      renderKuis();
+      applyNilaiModeUI();
+      renderDokumentasi();
+      renderLainnya();
+      if (isTeacherMode) renderPanelGuru();
     }
 
     function switchTab(tabId) {
@@ -3171,26 +3251,26 @@ create table if not exists dokumentasi (
         showToast('DIKOSONGKAN', 'Semua data demo berhasil dihapus. Silakan isi data Anda!', '🗑️');
       });
     }
-
-    function saveSupabaseConfig() {
+    async function saveSupabaseConfig() {
       const url = document.getElementById('supaUrlInput').value.trim();
       const key = document.getElementById('supaKeyInput').value.trim();
       if (!url || !key) return showToast('ERROR', 'URL & Anon Key wajib diisi.', '⚠️');
       localStorage.setItem('supa_url', url);
       localStorage.setItem('supa_key', key);
-      if (window.supabase) supabaseClient = window.supabase.createClient(url, key);
-      const st = document.getElementById('dbStatusText');
-      if (st) st.textContent = 'SUPABASE OK';
-      closeModal('dbModal');
-      showToast('TERHUBUNG', 'Kredensial Supabase disimpan!', '🗄️');
+      if (initSupabaseClient()) {
+        closeModal('dbModal');
+        showToast('TERHUBUNG', 'Menyinkronkan data dengan Supabase...', '🗄️');
+        await pullFromSupabase();
+      } else {
+        showToast('ERROR', 'Gagal menghubungkan ke Supabase. Cek URL & Key.', '⚠️');
+      }
     }
 
     function resetSupabaseConfig() {
       localStorage.removeItem('supa_url');
       localStorage.removeItem('supa_key');
       supabaseClient = null;
-      const st = document.getElementById('dbStatusText');
-      if (st) st.textContent = 'MODE DEMO';
+      updateDbStatusBadge('Local / Demo', 'text-[#ffd60a]');
       showToast('MODE DEMO', 'Kembali menggunakan penyimpanan lokal.', '↺');
     }
 
@@ -3232,17 +3312,10 @@ create table if not exists dokumentasi (
     }
 
     function initApp() {
-      applyFooterUI();
-      renderStats();
-      renderPengumuman();
-      renderJadwal();
-      renderAbsensi();
-      renderMateri();
-      renderTugas();
-      renderKuis();
-      applyNilaiModeUI();
-      renderDokumentasi();
-      renderLainnya();
+      renderAllViews();
+      if (initSupabaseClient()) {
+        pullFromSupabase();
+      }
     }
 
     initApp();
