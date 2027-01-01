@@ -18,17 +18,17 @@
 
   <style>
     :root {
-      --bg-dark: #0f0e17;
-      --bg-panel: #1a1b2e;
-      --bg-card: #22243f;
-      --border-light: #4e548a;
-      --neon-green: #00ff88;
-      --neon-yellow: #ffd60a;
-      --neon-cyan: #00d4ff;
-      --neon-pink: #ff2e88;
-      --neon-purple: #a855f7;
-      --text-main: #fffffe;
-      --text-muted: #b8c1ec;
+      --bg-dark: #f8fafc;
+      --bg-panel: #ffffff;
+      --bg-card: #f1f5f9;
+      --border-light: #334155;
+      --neon-green: #16a34a;
+      --neon-yellow: #eab308;
+      --neon-cyan: #0284c7;
+      --neon-pink: #db2777;
+      --neon-purple: #7c3aed;
+      --text-main: #0f172a;
+      --text-muted: #475569;
     }
 
     * {
@@ -48,8 +48,8 @@
       margin: 0;
       padding: 0;
       background-image:
-        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+        linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
       background-size: 28px 28px;
       min-height: 100vh;
       overflow-x: hidden;
@@ -63,55 +63,36 @@
       font-family: 'VT323', monospace;
     }
 
-    /* Subtle CRT Scanline Effect */
-    .crt-overlay {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.08),
-        rgba(0, 0, 0, 0.08) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      opacity: 0.55;
-    }
-    .crt-hidden {
-      display: none;
-    }
-
     /* Pixel Box Styling */
     .pixel-box {
       background-color: var(--bg-panel);
       border: 4px solid var(--text-main);
-      box-shadow: 6px 6px 0px #000000;
+      box-shadow: 6px 6px 0px #0f172a;
       position: relative;
     }
 
     .pixel-box-cyan {
       background-color: var(--bg-card);
       border: 3px solid var(--neon-cyan);
-      box-shadow: 5px 5px 0px #000000;
+      box-shadow: 5px 5px 0px #0f172a;
     }
 
     .pixel-box-yellow {
-      background-color: var(--bg-card);
+      background-color: #fefce8;
       border: 3px solid var(--neon-yellow);
-      box-shadow: 5px 5px 0px #000000;
+      box-shadow: 5px 5px 0px #0f172a;
     }
 
     .pixel-box-green {
-      background-color: var(--bg-card);
+      background-color: #f0fdf4;
       border: 3px solid var(--neon-green);
-      box-shadow: 5px 5px 0px #000000;
+      box-shadow: 5px 5px 0px #0f172a;
     }
 
     .pixel-box-pink {
-      background-color: var(--bg-card);
+      background-color: #fdf2f8;
       border: 3px solid var(--neon-pink);
-      box-shadow: 5px 5px 0px #000000;
+      box-shadow: 5px 5px 0px #0f172a;
     }
 
     /* Arcade Buttons */
@@ -119,8 +100,8 @@
       font-family: 'Press Start 2P', monospace;
       font-size: 10px;
       padding: 10px 14px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 4px 0 #000000;
+      border: 3px solid #0f172a;
+      box-shadow: 0 4px 0 #0f172a;
       cursor: pointer;
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
       display: inline-flex;
@@ -132,42 +113,42 @@
     }
 
     .pixel-btn:hover {
-      filter: brightness(1.12);
+      filter: brightness(0.95);
     }
 
     .pixel-btn:active {
       transform: translateY(4px);
-      box-shadow: 0 0 0 #000000;
+      box-shadow: 0 0 0 #0f172a;
     }
 
     .btn-primary {
-      background-color: var(--neon-yellow);
-      color: #0f0e17;
-      border-color: #fff4b8;
+      background-color: #fde047;
+      color: #0f172a;
+      border-color: #0f172a;
     }
 
     .btn-green {
-      background-color: var(--neon-green);
-      color: #0f0e17;
-      border-color: #b8ffdc;
+      background-color: #4ade80;
+      color: #0f172a;
+      border-color: #0f172a;
     }
 
     .btn-cyan {
-      background-color: var(--neon-cyan);
-      color: #0f0e17;
-      border-color: #bdf1ff;
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-color: #0f172a;
     }
 
     .btn-pink {
-      background-color: var(--neon-pink);
-      color: #ffffff;
-      border-color: #ffadd2;
+      background-color: #f472b6;
+      color: #0f172a;
+      border-color: #0f172a;
     }
 
     .btn-dark {
-      background-color: #2b2d4d;
-      color: #ffffff;
-      border-color: #6b72b5;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border-color: #334155;
     }
 
     /* Active Navigation Tab */
@@ -175,32 +156,33 @@
       font-family: 'Press Start 2P', monospace;
       font-size: 9px;
       padding: 10px 12px;
-      border: 3px solid #4e548a;
-      background-color: #16182c;
-      color: #b8c1ec;
+      border: 3px solid #334155;
+      background-color: #f8fafc;
+      color: #0f172a;
       cursor: pointer;
-      box-shadow: 0 3px 0 #000;
+      box-shadow: 0 3px 0 #0f172a;
       white-space: nowrap;
       transition: all 0.1s ease;
     }
 
     .nav-tab:hover {
       border-color: var(--neon-cyan);
-      color: #ffffff;
+      background-color: #e0f2fe;
+      color: #0f172a;
     }
 
     .nav-tab.active {
-      background-color: var(--neon-yellow);
-      color: #0f0e17;
-      border-color: #ffffff;
+      background-color: #fde047;
+      color: #0f172a;
+      border-color: #0f172a;
       transform: translateY(-2px);
     }
 
     /* Retro Inputs */
     .pixel-input {
-      background-color: #0f0e17;
-      border: 3px solid #4e548a;
-      color: #ffffff;
+      background-color: #ffffff;
+      border: 3px solid #334155;
+      color: #0f172a;
       font-family: 'VT323', monospace;
       font-size: 20px;
       padding: 8px 12px;
@@ -217,7 +199,7 @@
       font-family: 'Press Start 2P', monospace;
       font-size: 8px;
       padding: 4px 8px;
-      border: 2px solid #000;
+      border: 2px solid #0f172a;
       display: inline-block;
     }
 
@@ -236,11 +218,11 @@
       height: 10px;
     }
     ::-webkit-scrollbar-track {
-      background: #0f0e17;
+      background: #e2e8f0;
     }
     ::-webkit-scrollbar-thumb {
-      background: #4e548a;
-      border: 2px solid #0f0e17;
+      background: #64748b;
+      border: 2px solid #e2e8f0;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: var(--neon-cyan);
@@ -250,20 +232,45 @@
     .pixel-table th {
       font-family: 'Press Start 2P', monospace;
       font-size: 9px;
-      background-color: #0f0e17;
-      color: var(--neon-yellow);
-      border: 2px solid #4e548a;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border: 2px solid #334155;
       padding: 10px 8px;
       text-align: left;
     }
     .pixel-table td {
-      border: 2px solid #353963;
+      border: 2px solid #cbd5e1;
       padding: 8px;
       font-size: 19px;
+      color: #0f172a;
     }
     .pixel-table tr:nth-child(even) td {
-      background-color: rgba(255, 255, 255, 0.03);
+      background-color: #f8fafc;
     }
+
+    /* Penyesuaian kontras teks di mode terang */
+    body .text-white { color: #0f172a !important; }
+    body .text-\[\#b8c1ec\] { color: #475569 !important; }
+    body .text-\[\#e2e8f0\] { color: #334155 !important; }
+    body .text-\[\#ffd60a\] { color: #b45309 !important; }
+    body .text-\[\#00ff88\] { color: #15803d !important; }
+    body .text-\[\#00d4ff\] { color: #0369a1 !important; }
+    body .text-\[\#ff2e88\] { color: #be185d !important; }
+    body .bg-\[\#0f0e17\] { background-color: #f8fafc !important; }
+    body .bg-\[\#1a1b2e\] { background-color: #ffffff !important; }
+    body .bg-\[\#22243f\] { background-color: #f1f5f9 !important; }
+    body .border-\[\#4e548a\] { border-color: #cbd5e1 !important; }
+    body .border-\[\#353963\] { border-color: #e2e8f0 !important; }
+    body .pixel-badge.bg-\[\#ff2e88\],
+    body .pixel-badge.bg-\[\#00ff88\],
+    body .pixel-badge.bg-\[\#00d4ff\],
+    body .pixel-badge.bg-\[\#ffd60a\] {
+      color: #0f172a !important;
+    }
+    body .pixel-badge.bg-\[\#ff2e88\] { background-color: #fbcfe8 !important; }
+    body .pixel-badge.bg-\[\#00ff88\] { background-color: #bbf7d0 !important; }
+    body .pixel-badge.bg-\[\#00d4ff\] { background-color: #bae6fd !important; }
+    body .pixel-badge.bg-\[\#ffd60a\] { background-color: #fef08a !important; }
 
     /* Running Text Footer Animation */
     @keyframes retroMarquee {
@@ -283,7 +290,7 @@
     @media (max-width: 640px) {
       .pixel-box {
         border-width: 3px;
-        box-shadow: 4px 4px 0px #000000;
+        box-shadow: 4px 4px 0px #0f172a;
       }
       .pixel-btn {
         font-size: 9px;
@@ -297,11 +304,8 @@
   </style>
 </head>
 <body class="pb-28 sm:pb-20">
-  <!-- CRT Scanline Overlay -->
-  <div id="crtOverlay" class="crt-overlay"></div>
-
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 sm:bottom-16 right-4 z-[120] hidden max-w-sm pixel-box-green px-4 py-3 text-white">
+  <div id="toast" class="fixed bottom-20 sm:bottom-16 right-4 z-[140] hidden max-w-sm pixel-box-green px-4 py-3">
     <div class="flex items-center gap-3">
       <span id="toastIcon" class="text-2xl">👾</span>
       <div>
@@ -312,20 +316,20 @@
   </div>
 
   <!-- Top Arcade Header -->
-  <header class="sticky top-0 z-50 bg-[#0f0e17]/95 backdrop-blur border-b-4 border-[#4e548a]">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b-4 border-[#0f172a]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
       <!-- Logo & Title -->
       <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
         <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
-          <div class="w-12 h-12 bg-[#ffd60a] border-4 border-white shadow-[4px_4px_0_#000] flex items-center justify-center text-2xl select-none">
+          <div class="w-12 h-12 bg-[#fde047] border-4 border-[#0f172a] shadow-[4px_4px_0_#0f172a] flex items-center justify-center text-2xl select-none">
             ∑
           </div>
           <div>
-            <h1 class="font-pixel text-sm sm:text-base text-[#ffd60a] tracking-wide drop-shadow-[2px_2px_0_#000]">
+            <h1 class="font-pixel text-sm sm:text-base text-[#0f172a] tracking-wide">
               MARKAS MATEMATIKA
             </h1>
-            <p class="text-[#00d4ff] text-base sm:text-lg leading-none mt-1">
-              Portal KBM Kelas Matematika (<span id="headerGuruName" class="text-[#ffd60a]">Pak/Bu Guru Matematika</span>)
+            <p class="text-[#0369a1] text-base sm:text-lg leading-none mt-1">
+              Portal KBM Kelas Matematika (<span id="headerGuruName" class="text-[#b45309]">Pak/Bu Guru Matematika</span>)
             </p>
           </div>
         </div>
@@ -348,9 +352,6 @@
         </button>
         <button onclick="openDbModal()" class="teacher-only hidden pixel-btn btn-cyan">
           🗄️ Supabase & GitHub
-        </button>
-        <button onclick="toggleCRT()" class="pixel-btn btn-dark" title="Toggle Efek Layar CRT">
-          📺 CRT
         </button>
         <button onclick="toggleSound()" id="soundBtn" class="pixel-btn btn-dark" title="Toggle Efek Suara">
           🔊
@@ -391,7 +392,7 @@
     <!-- ==================== 1. BERANDA / INFO KELAS ==================== -->
     <section id="tab-beranda" class="tab-section space-y-6">
       <!-- Hero Banner -->
-      <div class="pixel-box p-5 sm:p-8 bg-gradient-to-r from-[#1a1b2e] via-[#23264d] to-[#1a1b2e]">
+      <div class="pixel-box p-5 sm:p-8 bg-gradient-to-r from-white via-slate-50 to-sky-50">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <div class="inline-flex items-center gap-2 pixel-badge bg-[#ff2e88] text-white">
@@ -489,12 +490,57 @@
         <div id="pengumumanList" class="grid md:grid-cols-2 gap-4"></div>
       </div>
 
+      <!-- Pesan Singkat Kelas -->
+      <div class="pixel-box p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#4e548a] pb-3">
+          <h3 class="font-pixel text-xs sm:text-sm text-[#00d4ff]">💬 PESAN SINGKAT KELAS</h3>
+          <span class="pixel-badge bg-[#00d4ff] text-[#0f0e17]">MAKS 100 KARAKTER</span>
+        </div>
+
+        <!-- Form Kirim Pesan -->
+        <div class="bg-[#0f0e17] border-2 border-[#4e548a] p-4 space-y-3">
+          <div class="grid sm:grid-cols-3 gap-2">
+            <div>
+              <label class="text-base text-[#b8c1ec] block mb-1">Kelas / Peran</label>
+              <select id="pesanKelas" onchange="populatePesanNamaOptions('pesanKelas', 'pesanNama', '', 'pesanPinWrap')" class="pixel-input"></select>
+            </div>
+            <div>
+              <label class="text-base text-[#b8c1ec] block mb-1">Nama Terdaftar</label>
+              <select id="pesanNama" class="pixel-input"></select>
+            </div>
+            <div id="pesanPinWrap">
+              <label class="text-base text-[#b8c1ec] block mb-1">🔑 Token / PIN Siswa</label>
+              <div class="flex gap-1">
+                <input type="password" id="pesanPin" placeholder="Masukkan token..." class="pixel-input" onkeydown="if(event.key==='Enter') submitPesanSingkat()" />
+                <button type="button" onclick="togglePasswordVisibility('pesanPin', this)" class="pixel-btn btn-dark !px-2 !py-1 !text-[10px] shrink-0" title="Lihat / Sembunyikan Token">👁️</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-base text-[#b8c1ec]">Tulis Pesan Singkat</label>
+              <span id="pesanCharCount" class="font-pixel text-[9px] text-[#00ff88]">0/100</span>
+            </div>
+            <input type="text" id="pesanIsi" maxlength="100" oninput="updatePesanCharCount()" placeholder="Tulis pesan atau pertanyaan singkat (maks. 100 karakter)..." class="pixel-input" onkeydown="if(event.key==='Enter') submitPesanSingkat()" />
+          </div>
+          <div id="pesanFormError" class="hidden text-[#be185d] bg-[#fdf2f8] border-2 border-[#db2777] px-3 py-1 text-base font-bold"></div>
+          <div class="flex justify-end">
+            <button onclick="submitPesanSingkat()" class="pixel-btn btn-green">📨 Kirim Pesan</button>
+          </div>
+        </div>
+
+        <!-- Daftar Pesan (10 per halaman) -->
+        <div id="pesanSingkatList" class="space-y-3"></div>
+
+        <!-- Pagination -->
+        <div id="pesanPagination" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-[#4e548a]"></div>
+      </div>
+
       <!-- Quick Mobile Controls Banner -->
       <div class="flex md:hidden gap-2 justify-center">
         <button onclick="toggleTeacherMode()" id="teacherBtnMob" class="pixel-btn btn-pink flex-1">
           🔑 Mode Guru
         </button>
-        <button onclick="toggleCRT()" class="pixel-btn btn-dark">📺 CRT</button>
       </div>
     </section>
 
@@ -770,9 +816,13 @@
               </div>
               <div>
                 <label class="font-pixel text-[9px] text-[#00d4ff] block mb-1">PIN RAHASIA</label>
-                <input type="password" id="privPin" placeholder="Contoh: 1234" class="pixel-input" />
+                <div class="flex gap-1">
+                  <input type="password" id="privPin" placeholder="Contoh: 1234" class="pixel-input" onkeydown="if(event.key==='Enter') checkPrivateScore()" />
+                  <button type="button" onclick="togglePasswordVisibility('privPin', this)" class="pixel-btn btn-dark !px-2 !py-1 !text-[10px] shrink-0" title="Lihat / Sembunyikan PIN">👁️</button>
+                </div>
               </div>
             </div>
+            <div id="privScoreError" class="hidden mb-3 text-[#be185d] bg-white border-2 border-[#db2777] px-3 py-1 text-base font-bold"></div>
             <button onclick="checkPrivateScore()" class="pixel-btn btn-green w-full">
               🚀 Buka Nilai Saya
             </button>
@@ -932,7 +982,11 @@
               <label class="text-[#b8c1ec] text-lg block">Teks Berjalan (Running Text)</label>
               <textarea id="gFooterText" rows="2" class="pixel-input" placeholder="Tulis pesan berjalan di footer..."></textarea>
             </div>
-            <div class="grid sm:grid-cols-3 gap-3">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="text-[#b8c1ec] text-lg block">Nomor WhatsApp</label>
+                <input id="gSosmedWA" class="pixel-input" placeholder="6281234567890" />
+              </div>
               <div>
                 <label class="text-[#b8c1ec] text-lg block">Link Facebook</label>
                 <input id="gSosmedFB" class="pixel-input" placeholder="https://facebook.com/..." />
@@ -1045,10 +1099,20 @@
             <h3 class="font-pixel text-[10px] text-[#ffd60a]">🔐 UBAH PASSWORD MODE GURU</h3>
             <p class="text-[#b8c1ec] text-lg">Password default awal adalah <code class="text-[#00ff88]">guru1234</code>. Disimpan di perangkat ini.</p>
             <div class="grid sm:grid-cols-3 gap-2">
-              <input type="password" id="oldGuruPass" placeholder="Password Lama" class="pixel-input" />
-              <input type="password" id="newGuruPass" placeholder="Password Baru" class="pixel-input" />
-              <input type="password" id="confirmGuruPass" placeholder="Ulangi Password Baru" class="pixel-input" />
+              <div class="flex gap-1">
+                <input type="password" id="oldGuruPass" placeholder="Password Lama" class="pixel-input" />
+                <button type="button" onclick="togglePasswordVisibility('oldGuruPass', this)" class="pixel-btn btn-dark !px-2 !py-1 !text-[10px] shrink-0" title="Lihat / Sembunyikan Password">👁️</button>
+              </div>
+              <div class="flex gap-1">
+                <input type="password" id="newGuruPass" placeholder="Password Baru" class="pixel-input" />
+                <button type="button" onclick="togglePasswordVisibility('newGuruPass', this)" class="pixel-btn btn-dark !px-2 !py-1 !text-[10px] shrink-0" title="Lihat / Sembunyikan Password">👁️</button>
+              </div>
+              <div class="flex gap-1">
+                <input type="password" id="confirmGuruPass" placeholder="Ulangi Password Baru" class="pixel-input" />
+                <button type="button" onclick="togglePasswordVisibility('confirmGuruPass', this)" class="pixel-btn btn-dark !px-2 !py-1 !text-[10px] shrink-0" title="Lihat / Sembunyikan Password">👁️</button>
+              </div>
             </div>
+            <div id="changePassError" class="hidden text-[#be185d] bg-white border-2 border-[#db2777] px-3 py-1 text-base font-bold"></div>
             <button onclick="changeTeacherPassword()" class="pixel-btn btn-primary">🔑 Simpan Password Baru</button>
           </div>
         </div>
@@ -1057,16 +1121,22 @@
   </main>
 
   <!-- ==================== FOOTER SOSMED GURU & RUNNING TEXT ==================== -->
-  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-[#0f0e17]/95 border-t-4 border-[#4e548a]">
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t-4 border-[#0f172a]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
       <!-- Running Text -->
-      <div class="marquee-wrapper overflow-hidden w-full sm:flex-1 bg-[#1a1b2e] border-2 border-[#4e548a] px-2 py-1">
-        <span id="footerRunningText" class="marquee-track text-[#ffd60a] text-lg">
+      <div class="marquee-wrapper overflow-hidden w-full sm:flex-1 bg-slate-100 border-2 border-[#0f172a] px-2 py-1">
+        <span id="footerRunningText" class="marquee-track text-[#b45309] font-bold text-lg">
           ★ SELAMAT DATANG DI MARKAS MATEMATIKA ★
         </span>
       </div>
       <!-- Sosmed Guru -->
       <div class="flex items-center gap-2 shrink-0">
+        <a id="sosmedWA" href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="pixel-btn btn-green !py-1 !px-2 !text-[8px]" title="WhatsApp Guru">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          WA
+        </a>
         <a id="sosmedFB" href="https://facebook.com" target="_blank" rel="noopener" class="pixel-btn btn-cyan !py-1 !px-2 !text-[8px]">FB</a>
         <a id="sosmedIG" href="https://instagram.com" target="_blank" rel="noopener" class="pixel-btn btn-pink !py-1 !px-2 !text-[8px]">IG</a>
         <a id="sosmedTikTok" href="https://tiktok.com" target="_blank" rel="noopener" class="pixel-btn btn-dark !py-1 !px-2 !text-[8px]">TikTok</a>
@@ -1095,7 +1165,11 @@
         <button onclick="closeModal('teacherLoginModal')" class="pixel-btn btn-dark !py-1 !px-2">X</button>
       </div>
       <p class="text-[#b8c1ec] text-lg">Masukkan password guru untuk membuka panel kelola data &amp; pengaturan database.</p>
-      <input type="password" id="teacherPassInput" placeholder="Password Guru..." class="pixel-input" onkeydown="if(event.key==='Enter') submitTeacherLogin()" />
+      <div class="flex gap-1">
+        <input type="password" id="teacherPassInput" placeholder="Password Guru..." class="pixel-input" onkeydown="if(event.key==='Enter') submitTeacherLogin()" />
+        <button type="button" onclick="togglePasswordVisibility('teacherPassInput', this)" class="pixel-btn btn-dark !px-2 !py-1 !text-[10px] shrink-0" title="Lihat / Sembunyikan Password">👁️</button>
+      </div>
+      <div id="teacherLoginError" class="hidden text-[#be185d] bg-white border-2 border-[#db2777] px-3 py-1 text-base font-bold"></div>
       <button onclick="submitTeacherLogin()" class="pixel-btn btn-green w-full">🔑 Masuk Mode Guru</button>
     </div>
   </div>
@@ -1269,12 +1343,16 @@ notify pgrst, 'reload schema';</textarea>
 
     let isTeacherMode = false;
     let soundEnabled = true;
-    let crtEnabled = true;
     let supabaseClient = null;
     let isPullingFromSupabase = false;
     let syncTimeout = null;
     let currentMateriJenjang = 'ALL';
     let editingContext = null;
+    let pesanPage = 1;
+    const PESAN_PER_PAGE = 10;
+    let expandedReplies = new Set();
+    let activeReplyFormId = null;
+
     const DEFAULT_DATA = {
       profil: {
         guru: 'Pak/Bu Guru Matematika',
@@ -1282,6 +1360,7 @@ notify pgrst, 'reload schema';</textarea>
       },
       footer: {
         runningText: '★ SELAMAT DATANG DI MARKAS MATEMATIKA ★ RAJIN LATIHAN, TUNTASKAN MISI TUGAS & KUIS, RAIH SKOR TERTINGGI! ★ FOLLOW SOSMED GURU UNTUK INFO & TRIK HITUNG CEPAT ★',
+        wa: '6281234567890',
         fb: 'https://facebook.com',
         ig: 'https://instagram.com',
         tiktok: 'https://tiktok.com'
@@ -1299,6 +1378,7 @@ notify pgrst, 'reload schema';</textarea>
         { id: 1, judul: 'Ulangan Harian Persamaan Linear', isi: 'Persiapkan diri untuk boss battle UH minggu depan. Pelajari materi & latihan soal di tab Materi!', tanggal: '2027-01-04', tag: 'PENTING' },
         { id: 2, judul: 'Batas Pengumpulan Tugas #2', isi: 'Jangan lupa kirim tugas melalui link yang tersedia sebelum Jumat pukul 23:59 WIB.', tanggal: '2027-01-08', tag: 'TUGAS' }
       ],
+      pesanSingkat: [],
       jadwal: [
         { id: 1, hari: 'Senin', jam: '07:30 - 09:00', kelas: 'Kelas 7', ruang: 'Lab Math A', topik: 'Bilangan Bulat & Pecahan' },
         { id: 2, hari: 'Selasa', jam: '09:30 - 11:00', kelas: 'Kelas 8', ruang: 'Ruang 8A', topik: 'Teorema Pythagoras' },
@@ -1363,6 +1443,9 @@ notify pgrst, 'reload schema';</textarea>
         }
         if (!Array.isArray(parsed.lainnya)) {
           parsed.lainnya = JSON.parse(JSON.stringify(DEFAULT_DATA.lainnya));
+        }
+        if (!Array.isArray(parsed.pesanSingkat)) {
+          parsed.pesanSingkat = [];
         }
         return parsed;
       } catch (e) {
@@ -1447,6 +1530,9 @@ notify pgrst, 'reload schema';</textarea>
           if (!Array.isArray(appData.lainnya)) {
             appData.lainnya = [];
           }
+          if (!Array.isArray(appData.pesanSingkat)) {
+            appData.pesanSingkat = [];
+          }
           localStorage.setItem('markas_matematika_data', JSON.stringify(appData));
           isPullingFromSupabase = false;
           renderAllViews();
@@ -1461,7 +1547,7 @@ notify pgrst, 'reload schema';</textarea>
         const detail = err?.message || String(err);
         const code = err?.code ? `[${err.code}] ` : '';
         updateDbStatusBadge('Offline (Lokal)', 'text-[#ff2e88]');
-        showToast('SYNC GAGAL', `${code}${detail}`, '⚠️');
+        showToast('SYNC GAGAL', `${code}${detail}`, '⚠️', 'error');
       }
     }
 
@@ -1491,36 +1577,7 @@ notify pgrst, 'reload schema';</textarea>
         console.warn('Gagal menyimpan data ke Supabase:', err);
         const detail = err?.message || String(err);
         updateDbStatusBadge('Gagal Sync!', 'text-[#ff2e88]');
-        showToast('GAGAL SYNC', detail, '⚠️');
-      }
-    }
-
-    function schedulePushToSupabase() {
-      if (!supabaseClient) return;
-      clearTimeout(syncTimeout);
-      updateDbStatusBadge('Menyimpan...', 'text-[#00d4ff]');
-      syncTimeout = setTimeout(() => {
-        pushToSupabaseNow();
-      }, 450);
-    }
-
-    async function pushToSupabaseNow() {
-      if (!supabaseClient) return;
-      try {
-        const { error } = await supabaseClient
-          .from('app_state')
-          .upsert({
-            id: SUPABASE_ROW_ID,
-            data: appData,
-            updated_at: new Date().toISOString()
-          }, { onConflict: 'id' });
-
-        if (error) throw error;
-        updateDbStatusBadge('Supabase Sync ✓', 'text-[#00ff88]');
-      } catch (err) {
-        console.warn('Gagal menyimpan data ke Supabase:', err);
-        updateDbStatusBadge('Gagal Sync!', 'text-[#ff2e88]');
-        showToast('GAGAL SYNC', 'Perubahan hanya tersimpan lokal di perangkat ini.', '⚠️');
+        showToast('GAGAL SYNC', detail, '⚠️', 'error');
       }
     }
 
@@ -1528,6 +1585,7 @@ notify pgrst, 'reload schema';</textarea>
       applyFooterUI();
       renderStats();
       renderPengumuman();
+      renderPesanSingkat();
       renderJadwal();
       renderAbsensi();
       renderMateri();
@@ -1555,6 +1613,7 @@ notify pgrst, 'reload schema';</textarea>
       else if (tabId === 'absensi' && typeof renderAbsensi === 'function') renderAbsensi();
       else if (tabId === 'kuis' && typeof renderKuis === 'function') renderKuis();
       else if (tabId === 'nilai' && typeof applyNilaiModeUI === 'function') applyNilaiModeUI();
+      else if (tabId === 'beranda' && typeof renderPesanSingkat === 'function') renderPesanSingkat();
 
       if (typeof playBeep === 'function') playBeep(520, 0.04);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1585,6 +1644,30 @@ notify pgrst, 'reload schema';</textarea>
       if (backdrop) backdrop.classList.add('hidden');
     }
 
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      if (btn) {
+        btn.textContent = isHidden ? '🙈' : '👁️';
+        btn.title = isHidden ? 'Sembunyikan' : 'Lihat';
+      }
+      if (typeof playBeep === 'function') playBeep(540, 0.03);
+    }
+
+    function setInlineError(elId, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!msg) {
+        el.textContent = '';
+        el.classList.add('hidden');
+      } else {
+        el.textContent = `⚠️ ${msg}`;
+        el.classList.remove('hidden');
+      }
+    }
+
     function getTeacherPassword() {
       return localStorage.getItem('markas_guru_pass') || 'guru1234';
     }
@@ -1599,6 +1682,7 @@ notify pgrst, 'reload schema';</textarea>
       }
       const input = document.getElementById('teacherPassInput');
       if (input) input.value = '';
+      setInlineError('teacherLoginError', '');
       document.getElementById('teacherLoginModal').classList.remove('hidden');
       setTimeout(() => { if (input) input.focus(); }, 80);
       playBeep(520, 0.05);
@@ -1607,11 +1691,17 @@ notify pgrst, 'reload schema';</textarea>
     function submitTeacherLogin() {
       const input = document.getElementById('teacherPassInput');
       const pass = input ? input.value : '';
+      if (!pass) {
+        playBeep(200, 0.14);
+        setInlineError('teacherLoginError', 'Password guru wajib diisi!');
+        return showToast('PASSWORD KOSONG', 'Masukkan password guru terlebih dahulu!', '🔒', 'error');
+      }
       if (pass !== getTeacherPassword()) {
         playBeep(200, 0.14);
-        showToast('AKSES DITOLAK', 'Password guru salah!', '🔒');
-        return;
+        setInlineError('teacherLoginError', 'Password guru salah! Silakan cek kembali.');
+        return showToast('AKSES DITOLAK', 'Password guru salah!', '🔒', 'error');
       }
+      setInlineError('teacherLoginError', '');
       isTeacherMode = true;
       closeModal('teacherLoginModal');
       applyTeacherModeUI();
@@ -1624,14 +1714,21 @@ notify pgrst, 'reload schema';</textarea>
       const newP = (document.getElementById('newGuruPass')?.value || '').trim();
       const confP = (document.getElementById('confirmGuruPass')?.value || '').trim();
       if (oldP !== getTeacherPassword()) {
-        return showToast('GAGAL', 'Password lama tidak sesuai.', '⚠️');
+        playBeep(200, 0.14);
+        setInlineError('changePassError', 'Password lama tidak sesuai!');
+        return showToast('GAGAL', 'Password lama tidak sesuai.', '🔒', 'error');
       }
       if (!newP || newP.length < 4) {
-        return showToast('GAGAL', 'Password baru minimal 4 karakter.', '⚠️');
+        playBeep(200, 0.14);
+        setInlineError('changePassError', 'Password baru minimal 4 karakter.');
+        return showToast('GAGAL', 'Password baru minimal 4 karakter.', '⚠️', 'error');
       }
       if (newP !== confP) {
-        return showToast('GAGAL', 'Konfirmasi password baru tidak cocok.', '⚠️');
+        playBeep(200, 0.14);
+        setInlineError('changePassError', 'Konfirmasi password baru tidak cocok!');
+        return showToast('GAGAL', 'Konfirmasi password baru tidak cocok.', '⚠️', 'error');
       }
+      setInlineError('changePassError', '');
       localStorage.setItem('markas_guru_pass', newP);
       document.getElementById('oldGuruPass').value = '';
       document.getElementById('newGuruPass').value = '';
@@ -1664,6 +1761,7 @@ notify pgrst, 'reload schema';</textarea>
         renderPanelGuru();
       }
       renderPengumuman();
+      renderPesanSingkat();
       renderJadwal();
       renderAbsensi();
       renderMateri();
@@ -1736,10 +1834,12 @@ notify pgrst, 'reload schema';</textarea>
       if (pGuru) pGuru.value = appData.profil?.guru || '';
       if (pLabel) pLabel.value = appData.profil?.kelasLabel || '';
       const fText = document.getElementById('gFooterText');
+      const fWA = document.getElementById('gSosmedWA');
       const fFB = document.getElementById('gSosmedFB');
       const fIG = document.getElementById('gSosmedIG');
       const fTT = document.getElementById('gSosmedTikTok');
       if (fText) fText.value = appData.footer?.runningText || '';
+      if (fWA) fWA.value = appData.footer?.wa || '';
       if (fFB) fFB.value = appData.footer?.fb || '';
       if (fIG) fIG.value = appData.footer?.ig || '';
       if (fTT) fTT.value = appData.footer?.tiktok || '';
@@ -1766,18 +1866,29 @@ notify pgrst, 'reload schema';</textarea>
       if (typeof playBeep === 'function') playBeep(520, 0.04);
     }
 
-    function showToast(title, msg, icon = '👾') {
+    function showToast(title, msg, icon = '👾', type = 'success') {
       const toast = document.getElementById('toast');
       if (!toast) return;
       const tTitle = document.getElementById('toastTitle');
       const tMsg = document.getElementById('toastMsg');
       const tIcon = document.getElementById('toastIcon');
+      toast.classList.remove('pixel-box-green', 'pixel-box-pink', 'pixel-box-yellow');
+      if (type === 'error') {
+        toast.classList.add('pixel-box-pink');
+        if (tTitle) tTitle.className = 'font-pixel text-[10px] text-[#ff2e88]';
+      } else if (type === 'warning') {
+        toast.classList.add('pixel-box-yellow');
+        if (tTitle) tTitle.className = 'font-pixel text-[10px] text-[#ffd60a]';
+      } else {
+        toast.classList.add('pixel-box-green');
+        if (tTitle) tTitle.className = 'font-pixel text-[10px] text-[#00ff88]';
+      }
       if (tTitle) tTitle.textContent = title;
       if (tMsg) tMsg.textContent = msg;
       if (tIcon) tIcon.textContent = icon;
       toast.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), type === 'error' ? 3800 : 2800);
     }
 
     function playBeep(freq = 520, duration = 0.05) {
@@ -1803,12 +1914,6 @@ notify pgrst, 'reload schema';</textarea>
       const b2 = document.getElementById('soundBtnMob');
       if (b1) b1.textContent = icon;
       if (b2) b2.textContent = icon;
-    }
-
-    function toggleCRT() {
-      crtEnabled = !crtEnabled;
-      const overlay = document.getElementById('crtOverlay');
-      if (overlay) overlay.classList.toggle('crt-hidden', !crtEnabled);
     }
 
     function closeModal(id) {
@@ -2163,6 +2268,370 @@ notify pgrst, 'reload schema';</textarea>
           </div>
         `;
       }).join('');
+    }
+
+    // =========================================================================
+    // 1B. PESAN SINGKAT KELAS (BERANDA - MAKS 100 KARAKTER, BALASAN, PAGINASI)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function getGuruName() {
+      return (appData.profil?.guru || 'Pak/Bu Guru Matematika').trim() || 'Pak/Bu Guru Matematika';
+    }
+
+    function populatePesanKelasOptions(selectId, selectedVal = '') {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const cur = selectedVal || sel.value;
+      const list = Array.isArray(appData.kelasList) ? appData.kelasList : [];
+      const guruOpt = isTeacherMode
+        ? `<option value="__GURU__">👨‍🏫 GURU (${escapeHtml(getGuruName())})</option>`
+        : '';
+      sel.innerHTML = `<option value="">-- Pilih Kelas --</option>` +
+        guruOpt +
+        list.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      if (cur === '__GURU__' && isTeacherMode) sel.value = '__GURU__';
+      else if (cur && list.includes(cur)) sel.value = cur;
+      else if (isTeacherMode && !cur) sel.value = '__GURU__';
+      else if (list.length > 0 && selectId === 'pesanKelas' && !cur) sel.value = list[0];
+    }
+
+    function populatePesanNamaOptions(kelasSelectId, namaSelectId, selectedNama = '', pinWrapId = '') {
+      const kSel = document.getElementById(kelasSelectId);
+      const nSel = document.getElementById(namaSelectId);
+      if (!kSel || !nSel) return;
+      const kelas = kSel.value;
+      const pinWrap = pinWrapId ? document.getElementById(pinWrapId) : null;
+      if (kelas === '__GURU__' && isTeacherMode) {
+        const namaGuru = getGuruName();
+        nSel.innerHTML = `<option value="${escapeHtml(namaGuru)}">${escapeHtml(namaGuru)} (Guru)</option>`;
+        nSel.value = namaGuru;
+        if (pinWrap) pinWrap.classList.add('hidden');
+        return;
+      }
+      if (pinWrap) pinWrap.classList.remove('hidden');
+      const cur = selectedNama || nSel.value;
+      const siswaKelas = (appData.siswa || [])
+        .filter(s => !kelas || s.kelas === kelas)
+        .sort((a, b) => a.nama.localeCompare(b.nama));
+      if (siswaKelas.length === 0) {
+        nSel.innerHTML = `<option value="">-- Belum ada siswa terdaftar --</option>`;
+        return;
+      }
+      nSel.innerHTML = `<option value="">-- Pilih Nama Terdaftar --</option>` +
+        siswaKelas.map(s => `<option value="${escapeHtml(s.nama)}">${escapeHtml(s.nama)} (${escapeHtml(s.nis)})</option>`).join('');
+      if (cur && siswaKelas.some(s => s.nama === cur)) nSel.value = cur;
+    }
+
+    function updatePesanCharCount() {
+      const inp = document.getElementById('pesanIsi');
+      const cnt = document.getElementById('pesanCharCount');
+      if (!inp || !cnt) return;
+      const len = inp.value.length;
+      cnt.textContent = `${len}/100`;
+      cnt.className = len >= 95 ? 'font-pixel text-[9px] text-[#ff2e88]' : 'font-pixel text-[9px] text-[#00ff88]';
+    }
+
+    function updateReplyCharCount(msgId) {
+      const inp = document.getElementById(`replyIsi-${msgId}`);
+      const cnt = document.getElementById(`replyCount-${msgId}`);
+      if (!inp || !cnt) return;
+      const len = inp.value.length;
+      cnt.textContent = `${len}/100`;
+      cnt.className = len >= 95 ? 'font-pixel text-[8px] text-[#ff2e88]' : 'font-pixel text-[8px] text-[#00ff88]';
+    }
+
+    function formatPesanTime(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString('id-ID', {
+          day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function submitPesanSingkat() {
+      const kelasRaw = (document.getElementById('pesanKelas')?.value || '').trim();
+      let nama = (document.getElementById('pesanNama')?.value || '').trim();
+      const pinInput = document.getElementById('pesanPin');
+      const token = (pinInput?.value || '').trim();
+      const isiInput = document.getElementById('pesanIsi');
+      const isi = (isiInput?.value || '').trim();
+
+      const asGuru = kelasRaw === '__GURU__' && isTeacherMode;
+      if (asGuru) {
+        nama = getGuruName();
+      } else {
+        if (!kelasRaw || !nama) {
+          setInlineError('pesanFormError', 'Pilih kelas dan nama siswa terdaftar.');
+          return showToast('WAJIB DIISI', 'Pilih kelas dan nama siswa terdaftar.', '⚠️', 'error');
+        }
+        const siswaObj = (appData.siswa || []).find(s => s.nama === nama && s.kelas === kelasRaw);
+        if (!siswaObj) {
+          setInlineError('pesanFormError', 'Nama dan kelas tidak terdaftar di data siswa.');
+          return showToast('TIDAK TERDAFTAR', 'Nama dan kelas harus sesuai data siswa terdaftar.', '⚠️', 'error');
+        }
+        if (!token) {
+          playBeep(200, 0.14);
+          setInlineError('pesanFormError', 'Token / PIN siswa wajib diisi sebelum mengirim pesan!');
+          return showToast('TOKEN WAJIB', 'Masukkan Token / PIN siswa Anda terlebih dahulu.', '🔑', 'error');
+        }
+        if (String(siswaObj.pin || '').trim() !== token) {
+          playBeep(200, 0.14);
+          setInlineError('pesanFormError', 'Token / PIN salah! Tidak cocok dengan nama yang dipilih.');
+          return showToast('TOKEN SALAH', 'Token / PIN tidak cocok dengan nama yang dipilih!', '🔒', 'error');
+        }
+      }
+      if (!isi) {
+        setInlineError('pesanFormError', 'Tulis pesan singkat terlebih dahulu.');
+        return showToast('PESAN KOSONG', 'Tulis pesan singkat terlebih dahulu.', '⚠️', 'error');
+      }
+      if (isi.length > 100) {
+        setInlineError('pesanFormError', 'Pesan maksimal 100 karakter.');
+        return showToast('TERLALU PANJANG', 'Pesan maksimal 100 karakter.', '⚠️', 'error');
+      }
+
+      setInlineError('pesanFormError', '');
+      if (!Array.isArray(appData.pesanSingkat)) appData.pesanSingkat = [];
+      appData.pesanSingkat.unshift({
+        id: Date.now(),
+        nama,
+        kelas: asGuru ? 'GURU' : kelasRaw,
+        isGuru: asGuru,
+        isi,
+        waktu: new Date().toISOString(),
+        replies: []
+      });
+
+      if (isiInput) isiInput.value = '';
+      if (pinInput) pinInput.value = '';
+      updatePesanCharCount();
+      pesanPage = 1;
+      saveLocalData();
+      renderPesanSingkat();
+      playBeep(760, 0.06);
+      showToast('TERKIRIM', 'Pesan singkat berhasil dikirim!', '💬');
+    }
+
+    function toggleReplyForm(msgId) {
+      activeReplyFormId = activeReplyFormId === msgId ? null : msgId;
+      renderPesanSingkat();
+    }
+
+    function toggleReplies(msgId) {
+      if (expandedReplies.has(msgId)) expandedReplies.delete(msgId);
+      else expandedReplies.add(msgId);
+      renderPesanSingkat();
+    }
+
+    function submitReplyPesan(msgId) {
+      const kelasRaw = (document.getElementById(`replyKelas-${msgId}`)?.value || '').trim();
+      let nama = (document.getElementById(`replyNama-${msgId}`)?.value || '').trim();
+      const token = (document.getElementById(`replyPin-${msgId}`)?.value || '').trim();
+      const isi = (document.getElementById(`replyIsi-${msgId}`)?.value || '').trim();
+
+      const asGuru = kelasRaw === '__GURU__' && isTeacherMode;
+      if (asGuru) {
+        nama = getGuruName();
+      } else {
+        if (!kelasRaw || !nama) {
+          setInlineError(`replyError-${msgId}`, 'Pilih kelas dan nama siswa terdaftar.');
+          return showToast('WAJIB DIISI', 'Pilih kelas dan nama siswa terdaftar.', '⚠️', 'error');
+        }
+        const siswaObj = (appData.siswa || []).find(s => s.nama === nama && s.kelas === kelasRaw);
+        if (!siswaObj) {
+          setInlineError(`replyError-${msgId}`, 'Nama dan kelas tidak terdaftar di data siswa.');
+          return showToast('TIDAK TERDAFTAR', 'Nama dan kelas harus sesuai data siswa terdaftar.', '⚠️', 'error');
+        }
+        if (!token) {
+          playBeep(200, 0.14);
+          setInlineError(`replyError-${msgId}`, 'Token / PIN siswa wajib diisi!');
+          return showToast('TOKEN WAJIB', 'Masukkan Token / PIN siswa Anda terlebih dahulu.', '🔑', 'error');
+        }
+        if (String(siswaObj.pin || '').trim() !== token) {
+          playBeep(200, 0.14);
+          setInlineError(`replyError-${msgId}`, 'Token / PIN salah! Tidak cocok dengan nama yang dipilih.');
+          return showToast('TOKEN SALAH', 'Token / PIN tidak cocok dengan nama yang dipilih!', '🔒', 'error');
+        }
+      }
+      if (!isi) {
+        setInlineError(`replyError-${msgId}`, 'Tulis balasan terlebih dahulu.');
+        return showToast('BALASAN KOSONG', 'Tulis balasan terlebih dahulu.', '⚠️', 'error');
+      }
+      if (isi.length > 100) {
+        setInlineError(`replyError-${msgId}`, 'Balasan maksimal 100 karakter.');
+        return showToast('TERLALU PANJANG', 'Balasan maksimal 100 karakter.', '⚠️', 'error');
+      }
+
+      setInlineError(`replyError-${msgId}`, '');
+      const msg = (appData.pesanSingkat || []).find(m => m.id === msgId);
+      if (!msg) return;
+      if (!Array.isArray(msg.replies)) msg.replies = [];
+      msg.replies.push({
+        id: Date.now(),
+        nama,
+        kelas: asGuru ? 'GURU' : kelasRaw,
+        isGuru: asGuru,
+        isi,
+        waktu: new Date().toISOString()
+      });
+
+      activeReplyFormId = null;
+      expandedReplies.add(msgId);
+      saveLocalData();
+      renderPesanSingkat();
+      playBeep(820, 0.06);
+      showToast('BALASAN TERKIRIM', 'Balasan berhasil ditambahkan!', '↩️');
+    }
+
+    function deletePesanSingkat(msgId) {
+      confirmDelete('Yakin ingin menghapus pesan ini beserta balasannya?', () => {
+        appData.pesanSingkat = (appData.pesanSingkat || []).filter(m => m.id !== msgId);
+        expandedReplies.delete(msgId);
+        if (activeReplyFormId === msgId) activeReplyFormId = null;
+        saveLocalData();
+        renderPesanSingkat();
+        showToast('DIHAPUS', 'Pesan berhasil dihapus.', '🗑️');
+      });
+    }
+
+    function deleteReplyPesan(msgId, replyId) {
+      confirmDelete('Yakin ingin menghapus balasan ini?', () => {
+        const msg = (appData.pesanSingkat || []).find(m => m.id === msgId);
+        if (!msg || !Array.isArray(msg.replies)) return;
+        msg.replies = msg.replies.filter(r => r.id !== replyId);
+        saveLocalData();
+        renderPesanSingkat();
+        showToast('DIHAPUS', 'Balasan berhasil dihapus.', '🗑️');
+      });
+    }
+
+    function changePesanPage(page) {
+      pesanPage = page;
+      renderPesanSingkat();
+      playBeep(520, 0.03);
+    }
+
+    function renderPesanSingkat() {
+      populatePesanKelasOptions('pesanKelas');
+      populatePesanNamaOptions('pesanKelas', 'pesanNama', '', 'pesanPinWrap');
+
+      const listEl = document.getElementById('pesanSingkatList');
+      const pagEl = document.getElementById('pesanPagination');
+      if (!listEl || !pagEl) return;
+
+      const all = [...(appData.pesanSingkat || [])].sort((a, b) => (b.id || 0) - (a.id || 0));
+      const total = all.length;
+      const totalPages = Math.max(1, Math.ceil(total / PESAN_PER_PAGE));
+      if (pesanPage > totalPages) pesanPage = totalPages;
+      if (pesanPage < 1) pesanPage = 1;
+
+      if (total === 0) {
+        listEl.innerHTML = `<div class="text-center text-[#b8c1ec] py-6">Belum ada pesan singkat. Jadilah yang pertama mengirim pesan!</div>`;
+        pagEl.innerHTML = `<span class="text-[#b8c1ec] text-base">Total: 0 pesan</span>`;
+        return;
+      }
+
+      const start = (pesanPage - 1) * PESAN_PER_PAGE;
+      const pageItems = all.slice(start, start + PESAN_PER_PAGE);
+
+      listEl.innerHTML = pageItems.map(m => {
+        const replies = Array.isArray(m.replies) ? m.replies : [];
+        const isExpanded = expandedReplies.has(m.id);
+        const isReplying = activeReplyFormId === m.id;
+        const msgIsGuru = m.isGuru || m.kelas === 'GURU';
+        return `
+          <div class="bg-[#0f0e17] border-2 ${msgIsGuru ? 'border-[#ff2e88]' : 'border-[#4e548a]'} p-3 sm:p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold ${msgIsGuru ? 'text-[#ff2e88]' : 'text-[#00d4ff]'} text-lg">${escapeHtml(m.nama)}</span>
+                <span class="pixel-badge ${msgIsGuru ? 'bg-[#ff2e88] text-white border-[#ff2e88]' : 'bg-[#22243f] text-[#ffd60a] border-[#ffd60a]'}">${msgIsGuru ? '👨‍🏫 GURU' : escapeHtml(m.kelas)}</span>
+              </div>
+              <span class="text-[#b8c1ec] text-base">${formatPesanTime(m.waktu)}</span>
+            </div>
+            <p class="text-[#e2e8f0] text-xl break-words">${escapeHtml(m.isi)}</p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="toggleReplyForm(${m.id})" class="pixel-btn btn-cyan !py-1 !px-2 !text-[8px]">
+                ${isReplying ? 'Batal' : '↩ Balas'}
+              </button>
+              ${replies.length > 0 ? `
+                <button onclick="toggleReplies(${m.id})" class="pixel-btn btn-dark !py-1 !px-2 !text-[8px]">
+                  ${isExpanded ? `▲ Sembunyikan Balasan (${replies.length})` : `▼ Lihat Balasan (${replies.length})`}
+                </button>
+              ` : ''}
+              ${isTeacherMode ? `
+                <button onclick="deletePesanSingkat(${m.id})" class="pixel-btn btn-pink !py-1 !px-2 !text-[8px] ml-auto">🗑️ Hapus</button>
+              ` : ''}
+            </div>
+
+            ${isReplying ? `
+              <div class="bg-[#22243f] border-2 border-[#00d4ff] p-3 mt-2 space-y-2">
+                <div class="grid sm:grid-cols-3 gap-2">
+                  <select id="replyKelas-${m.id}" onchange="populatePesanNamaOptions('replyKelas-${m.id}', 'replyNama-${m.id}', '', 'replyPinWrap-${m.id}')" class="pixel-input !text-base !py-1"></select>
+                  <select id="replyNama-${m.id}" class="pixel-input !text-base !py-1"></select>
+                  <div id="replyPinWrap-${m.id}">
+                    <div class="flex gap-1">
+                      <input type="password" id="replyPin-${m.id}" placeholder="🔑 Token / PIN..." class="pixel-input !text-base !py-1" onkeydown="if(event.key==='Enter') submitReplyPesan(${m.id})" />
+                      <button type="button" onclick="togglePasswordVisibility('replyPin-${m.id}', this)" class="pixel-btn btn-dark !px-2 !py-1 !text-[10px] shrink-0" title="Lihat / Sembunyikan Token">👁️</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="text" id="replyIsi-${m.id}" maxlength="100" oninput="updateReplyCharCount(${m.id})" placeholder="Tulis balasan (maks. 100 karakter)..." class="pixel-input !text-base !py-1 flex-1" onkeydown="if(event.key==='Enter') submitReplyPesan(${m.id})" />
+                  <span id="replyCount-${m.id}" class="font-pixel text-[8px] text-[#00ff88] shrink-0">0/100</span>
+                </div>
+                <div id="replyError-${m.id}" class="hidden text-[#be185d] bg-[#fdf2f8] border-2 border-[#db2777] px-3 py-1 text-base font-bold"></div>
+                <div class="flex justify-end">
+                  <button onclick="submitReplyPesan(${m.id})" class="pixel-btn btn-green !py-1 !px-3 !text-[8px]">Kirim Balasan</button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${(isExpanded && replies.length > 0) ? `
+              <div class="pl-4 border-l-4 border-[#00d4ff] space-y-2 mt-2">
+                ${replies.map(r => {
+                  const rIsGuru = r.isGuru || r.kelas === 'GURU';
+                  return `
+                  <div class="bg-[#22243f] border ${rIsGuru ? 'border-[#ff2e88]' : 'border-[#4e548a]'} p-2.5 space-y-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-bold ${rIsGuru ? 'text-[#ff2e88]' : 'text-[#00ff88]'} text-base">${escapeHtml(r.nama)}</span>
+                        <span class="pixel-badge ${rIsGuru ? 'bg-[#ff2e88] text-white border-[#ff2e88]' : 'bg-[#0f0e17] text-[#ffd60a] border-[#ffd60a]'}">${rIsGuru ? '👨‍🏫 GURU' : escapeHtml(r.kelas)}</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-[#b8c1ec] text-sm">${formatPesanTime(r.waktu)}</span>
+                        ${isTeacherMode ? `<button onclick="deleteReplyPesan(${m.id}, ${r.id})" class="text-[#ff2e88] font-bold text-sm" title="Hapus balasan">×</button>` : ''}
+                      </div>
+                    </div>
+                    <p class="text-[#e2e8f0] text-lg break-words">${escapeHtml(r.isi)}</p>
+                  </div>
+                `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      if (activeReplyFormId !== null) {
+        populatePesanKelasOptions(`replyKelas-${activeReplyFormId}`);
+        populatePesanNamaOptions(`replyKelas-${activeReplyFormId}`, `replyNama-${activeReplyFormId}`, '', `replyPinWrap-${activeReplyFormId}`);
+      }
+
+      pagEl.innerHTML = `
+        <span class="text-[#b8c1ec] text-base">Menampilkan ${start + 1}–${Math.min(start + PESAN_PER_PAGE, total)} dari ${total} pesan (Hal. ${pesanPage}/${totalPages})</span>
+        <div class="flex items-center gap-2">
+          <button onclick="changePesanPage(${pesanPage - 1})" class="pixel-btn btn-dark !py-1 !px-2 !text-[8px]" ${pesanPage <= 1 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>◀ Prev</button>
+          <button onclick="changePesanPage(${pesanPage + 1})" class="pixel-btn btn-primary !py-1 !px-2 !text-[8px]" ${pesanPage >= totalPages ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Next ▶</button>
+        </div>
+      `;
     }
 
     // =========================================================================
@@ -2706,13 +3175,22 @@ notify pgrst, 'reload schema';</textarea>
       const res = document.getElementById('privateScoreResult');
       if (!res) return;
 
+      if (!nis || !pin) {
+        res.classList.add('hidden');
+        playBeep(220, 0.12);
+        setInlineError('privScoreError', 'NIS dan PIN rahasia wajib diisi!');
+        return showToast('DATA BELUM LENGKAP', 'Masukkan NIS dan PIN terlebih dahulu!', '⚠️', 'error');
+      }
+
       const siswa = appData.siswa.find(s => s.nis === nis && s.pin === pin);
       if (!siswa) {
         res.classList.add('hidden');
         playBeep(220, 0.12);
-        return showToast('GAGAL', 'NIS atau PIN tidak cocok!', '🔒');
+        setInlineError('privScoreError', 'NIS atau PIN salah! Pastikan data sudah sesuai kartu token.');
+        return showToast('PIN / NIS SALAH', 'NIS atau PIN tidak cocok!', '🔒', 'error');
       }
 
+      setInlineError('privScoreError', '');
       const cols = getVisibleNilaiCols();
       const avg = getStudentTotalScore(siswa);
       res.innerHTML = `
@@ -3128,6 +3606,7 @@ notify pgrst, 'reload schema';</textarea>
       appData.profil.kelasLabel = document.getElementById('gProfilKelasLabel').value.trim() || '-';
       saveLocalData();
       renderStats();
+      renderPesanSingkat();
       showToast('BERHASIL', 'Profil pengampu berhasil disimpan!', '✅');
     }
 
@@ -3151,12 +3630,21 @@ notify pgrst, 'reload schema';</textarea>
       });
     }
 
+    function formatWaLink(rawNumber) {
+      let digits = String(rawNumber || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      if (!digits) return 'https://wa.me/';
+      return `https://wa.me/${digits}`;
+    }
+
     function applyFooterUI() {
       const rt = document.getElementById('footerRunningText');
+      const wa = document.getElementById('sosmedWA');
       const fb = document.getElementById('sosmedFB');
       const ig = document.getElementById('sosmedIG');
       const tt = document.getElementById('sosmedTikTok');
       if (rt && appData.footer?.runningText) rt.textContent = appData.footer.runningText;
+      if (wa) wa.href = formatWaLink(appData.footer?.wa || '6281234567890');
       if (fb && appData.footer?.fb) fb.href = appData.footer.fb;
       if (ig && appData.footer?.ig) ig.href = appData.footer.ig;
       if (tt && appData.footer?.tiktok) tt.href = appData.footer.tiktok;
@@ -3165,6 +3653,7 @@ notify pgrst, 'reload schema';</textarea>
     function saveFooterSettings() {
       appData.footer = {
         runningText: document.getElementById('gFooterText').value.trim(),
+        wa: document.getElementById('gSosmedWA').value.trim(),
         fb: document.getElementById('gSosmedFB').value.trim() || 'https://facebook.com',
         ig: document.getElementById('gSosmedIG').value.trim() || 'https://instagram.com',
         tiktok: document.getElementById('gSosmedTikTok').value.trim() || 'https://tiktok.com'
@@ -3315,6 +3804,7 @@ notify pgrst, 'reload schema';</textarea>
     function clearAllDemoData() {
       confirmDelete('Yakin ingin menghapus seluruh data demo? Semua data siswa, jadwal, absensi, materi, tugas, kuis, dan dokumentasi akan dikosongkan.', () => {
         appData.pengumuman = [];
+        appData.pesanSingkat = [];
         appData.jadwal = [];
         appData.siswa = [];
         appData.absensi = {};
