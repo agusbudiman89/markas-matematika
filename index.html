@@ -325,7 +325,7 @@
               MARKAS MATEMATIKA
             </h1>
             <p class="text-[#00d4ff] text-base sm:text-lg leading-none mt-1">
-              Portal KBM Kelas Matematika • <span id="dbStatusText" class="text-[#ffd60a]">MODE DEMO</span>
+              Portal KBM Kelas Matematika (<span id="headerGuruName" class="text-[#ffd60a]">Pak/Bu Guru Matematika</span>)
             </p>
           </div>
         </div>
@@ -1682,8 +1682,11 @@ create table if not exists dokumentasi (
       if (elKuis) elKuis.textContent = appData.kuis.length;
       if (elDok) elDok.textContent = appData.dokumentasi.length;
       const infoGuru = document.getElementById('infoGuru');
+      const headerGuru = document.getElementById('headerGuruName');
       const infoKelas = document.getElementById('infoKelas');
-      if (infoGuru) infoGuru.textContent = appData.profil?.guru || 'Pak/Bu Guru Matematika';
+      const namaGuru = appData.profil?.guru || 'Pak/Bu Guru Matematika';
+      if (infoGuru) infoGuru.textContent = namaGuru;
+      if (headerGuru) headerGuru.textContent = namaGuru;
       if (infoKelas) infoKelas.textContent = appData.profil?.kelasLabel || '-';
     }
 
